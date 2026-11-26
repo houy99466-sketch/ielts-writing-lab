@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>我的作文与AI分析 · IELTS Writing Lab</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.65 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+  background: #f4f7f5;
+  color: #213e32;
+}
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 26px;
+  border-bottom: 1px solid #d9e4dd;
+  background: white;
+}
+h1 {
+  font-size: 24px;
+  margin: 0 auto 0 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+a {
+  color: #236a4b;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+.file-button,
+.action-link {
+  border: 1px solid #b7cfc0;
+  border-radius: 7px;
+  background: white;
+  color: #214f39;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button.primary {
+  background: #23573e;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  max-width: 1420px;
+  gap: 25px;
+  margin: auto;
+  padding: 25px;
+}
+aside {
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 125px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #d8e4dc;
+  border-radius: 12px;
+  background: white;
+}
+label {
+  display: block;
+  margin: 11px 0;
+}
+input:not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #b8cfc1;
+  border-radius: 6px;
+  padding: 9px;
+  background: white;
+  color: #233e32;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+.row,
+.filters {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.row > label,
+.filters > label {
+  flex: 1;
+  min-width: 130px;
+}
+fieldset,
+.panel {
+  min-width: 0;
+  border: 1px solid #d5e2d9;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  margin: 0 0 20px;
+}
+fieldset:disabled {
+  opacity: 0.85;
+}
+legend {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 9px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  align-items: center;
+}
+.actions label {
+  margin: 0;
+}
+.hint {
+  font-size: 14px;
+  color: #5a7467;
+}
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+summary {
+  cursor: pointer;
+  color: #225c3e;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.images {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.image-card {
+  width: 160px;
+  padding: 7px;
+  background: #edf4ef;
+  border-radius: 8px;
+}
+.image-card img {
+  width: 146px;
+  height: 100px;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: white;
+}
+.image-card button {
+  padding: 3px 8px;
+  font-size: 14px;
+}
+.entry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  padding: 11px;
+}
+.entry.active {
+  background: #e6f2e9;
+  border-color: #357651;
+}
+.entry small {
+  display: block;
+  font-size: 13px;
+  color: #5c7566;
+}
+#workspaceStatus {
+  padding: 12px 15px;
+  background: #e6f0eb;
+  border-radius: 7px;
+  margin-top: 0;
+}
+#analysisStatus {
+  white-space: pre-wrap;
+}
+.error {
+  color: #aa2e2e;
+}
+#questionZoom {
+  width: min(1100px, 96vw);
+  max-height: 95vh;
+  border: 0;
+  border-radius: 10px;
+  padding: 16px;
+}
+#questionZoom::backdrop {
+  background: #122e3d99;
+}
+#questionZoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  margin: 12px auto;
+  object-fit: contain;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+  aside {
+    position: static;
+    height: auto;
+    max-height: 420px;
+  }
+  header {
+    padding: 14px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="index.html">首页</a><a href="review/index.html">题目与范文</a>
+      <h1>我的作文</h1>
+      <button id="newQuestion">新建题目</button><button id="exportWorkspace">导出全部资料</button
+      ><label class="file-button"
+        >导入资料<input id="importWorkspace" type="file" accept="application/json,.json" hidden
+      /></label>
+    </header>
+    <main>
+      <aside>
+        <h2>题目与作答</h2>
+        <label
+          >搜索<input id="workspaceSearch" type="search" placeholder="题目、主题或作文内容"
+        /></label>
+        <div class="filters">
+          <label
+            >任务<select id="filterTask">
+              <option value="all">全部任务</option>
+              <option>Task 1</option>
+              <option>Task 2</option>
+            </select></label
+          ><label
+            >状态<select id="filterStatus">
+              <option value="all">全部状态</option>
+              <option value="draft">草稿</option>
+              <option value="saved">已保存</option>
+              <option value="analyzed">已分析</option>
+            </select></label
+          >
+        </div>
+        <label
+          >题型<select id="filterKind">
+            <option value="all">全部题型</option>
+          </select></label
+        >
+        <div id="attemptList"></div>
+      </aside>
+      <section class="editor">
+        <p id="workspaceStatus" role="status" aria-live="polite">正在打开本地资料库。</p>
+        <form id="essayForm">
+          <fieldset id="questionFields">
+            <legend>题目</legend>
+            <div class="row">
+              <label
+                >任务<select id="questionTask">
+                  <option>Task 1</option>
+                  <option>Task 2</option>
+                </select></label
+              ><label>题型<select id="questionKind"></select></label>
+            </div>
+            <label
+              >题目标题<input
+                id="questionTitle"
+                maxlength="160"
+                placeholder="例如：城市人口变化" /></label
+            ><label
+              >主题标签<input
+                id="questionTopic"
+                maxlength="120"
+                placeholder="例如：教育、城市、环境" /></label
+            ><label
+              >题目文字<textarea
+                id="questionText"
+                rows="4"
+                maxlength="30000"
+                placeholder="可以输入题干，或只上传下面的题目图片，也可以同时提供。"
+              ></textarea></label
+            ><label class="file-button"
+              >添加题目图片<input
+                id="questionImages"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+            /></label>
+            <p class="hint">
+              支持PNG、JPEG、WebP，最多5张，每张不超过5 MB。题目文字和图片至少提供一种。
+            </p>
+            <div id="questionPreview" class="images"></div>
+          </fieldset>
+          <fieldset id="answerFields">
+            <legend>文字作答</legend>
+            <label for="essayText">作文正文</label
+            ><textarea
+              id="essayText"
+              rows="12"
+              maxlength="30000"
+              placeholder="请粘贴或输入英文作文正文，正文必须是文字。"
+            ></textarea>
+            <p class="hint">
+              <span id="essayWords">0 words</span> · Task 1通常至少150词，Task 2通常至少250词。
+            </p>
+            <div class="row">
+              <button type="button" id="loadEssay">从TXT或Markdown读取正文</button
+              ><input
+                id="essayFile"
+                type="file"
+                accept="text/plain,text/markdown,.txt,.md"
+                hidden
+              />
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="saveDraft">保存草稿</button
+            ><button type="submit" class="primary" id="saveEssay">保存作答</button
+            ><button type="button" id="newAttempt">同题再写一次</button
+            ><button type="button" id="copyAttempt">复制为新作答</button>
+          </div>
+        </form>
+        <section class="panel">
+          <h2>AI分析</h2>
+          <p class="hint">
+            保存后可分析。本次只发送所选题目、题图和文字作文到你配置的接口。Key仅在当前页面会话中使用。
+          </p>
+          <details id="apiDetails">
+            <summary>配置接口、模型与批改提示词</summary>
+            <div class="row">
+              <label
+                >协议<select id="apiProtocol">
+                  <option value="chat-completions">Chat Completions兼容接口</option>
+                </select></label
+              ><label
+                >鉴权<select id="apiAuth">
+                  <option value="bearer">Bearer API Key</option>
+                  <option value="none">无需鉴权的服务</option>
+                </select></label
+              >
+            </div>
+            <label
+              >完整请求URL<input
+                id="apiEndpoint"
+                type="url"
+                autocomplete="off"
+                placeholder="填写服务商提供的完整Chat Completions请求地址" /></label
+            ><label
+              >模型ID<input
+                id="apiModel"
+                autocomplete="off"
+                placeholder="填写服务商的准确模型ID" /></label
+            ><label
+              >API Key<input
+                id="apiKey"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="仅在本次页面会话中使用" /></label
+            ><label class="checkbox"
+              ><input id="apiVision" type="checkbox" />此模型支持图片输入</label
+            >
+            <div class="row">
+              <label
+                >Temperature，可留空<input
+                  id="apiTemperature"
+                  type="number"
+                  min="0"
+                  max="2"
+                  step="0.1"
+                  placeholder="不发送此参数" /></label
+              ><label
+                >超时，秒<input id="apiTimeout" type="number" min="10" max="600" value="120"
+              /></label>
+            </div>
+            <div class="row">
+              <label
+                >输出上限参数<select id="apiTokenParameter">
+                  <option value="none">不发送上限参数</option>
+                  <option value="max_completion_tokens">max_completion_tokens</option>
+                  <option value="max_tokens">max_tokens</option>
+                </select></label
+              ><label
+                >输出上限数值<input
+                  id="apiMaxTokens"
+                  type="number"
+                  min="1"
+                  placeholder="按服务商支持范围填写"
+              /></label>
+            </div>
+            <label class="checkbox"
+              ><input
+                id="apiJsonMode"
+                type="checkbox"
+              />接口支持JSON模式，发送response_format</label
+            ><label>批改提示词<textarea id="reviewPrompt" rows="12"></textarea></label>
+            <div class="actions">
+              <button id="saveConfig" type="button">保存不含Key的配置</button
+              ><button id="exportConfig" type="button">导出配置</button
+              ><label class="file-button"
+                >导入配置<input
+                  id="importConfig"
+                  type="file"
+                  accept="application/json,.json"
+                  hidden /></label
+              ><button id="resetPrompt" type="button">恢复默认提示词</button>
+            </div>
+            <p class="hint">
+              请求地址按填写内容原样使用。若浏览器被服务商跨域策略拦截，可使用仓库提供的终端入口。
+            </p>
+          </details>
+          <div class="actions">
+            <button id="analyzeEssay" class="primary">保存并进行AI分析</button
+            ><button id="cancelAnalysis" hidden>取消分析</button
+            ><button id="exportRequest">导出批改请求</button
+            ><label class="file-button"
+              >导入AI结果<input
+                id="importAnalysis"
+                type="file"
+                accept="application/json,.json"
+                hidden
+            /></label>
+          </div>
+          <p id="analysisStatus" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel" id="resultPanel" hidden>
+          <h2>分析记录</h2>
+          <div id="analysisHistory"></div>
+          <p id="analysisSummary"></p>
+          <a class="action-link" id="openReport" href="review/index.html">打开彩色作文复盘</a>
+        </section>
+      </section>
+    </main>
+    <dialog id="questionZoom">
+      <button id="closeQuestionZoom" aria-label="关闭题图">关闭</button
+      ><img id="zoomedQuestion" alt="题目图片" />
+    </dialog>
+    <script src="assets/writing-lab.js"></script>
+    <script src="assets/workspace-store.js"></script>
+    <script>
+      "use strict";
+const byId = (id) => document.getElementById(id);
+const escapeText = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );
+const configKey = "ielts-writing-lab-api-config-v1";
+const labels = { draft: "草稿", saved: "已保存", analyzed: "已分析" };
+let workspace = { format: WritingLab.FORMAT, questions: [], attempts: [] };
+let question;
+let attempt;
+let expected = { question: null, attempt: null };
+let dirty = false;
+let busy = false;
+let saving = false;
+let controller;
+
+function message(text, error = false) {
+  byId("workspaceStatus").textContent = text;
+  byId("workspaceStatus").classList.toggle("error", error);
+}
+function downloadFile(name, value) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(value, null, 2)], { type: "application/json;charset=utf-8" }),
+  );
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function discardChanges() {
+  return !dirty || confirm("当前编辑尚未保存。要离开这份草稿吗？");
+}
+function makeAttempt(questionId, essay = "") {
+  const now = new Date().toISOString();
+  return {
+    id: "a-" + crypto.randomUUID(),
+    questionId,
+    essay,
+    status: "draft",
+    analyses: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+function newQuestion() {
+  if (!discardChanges()) return;
+  const now = new Date().toISOString();
+  question = {
+    id: "q-" + crypto.randomUUID(),
+    title: "",
+    task: "Task 1",
+    kind: "chart",
+    topic: "",
+    promptText: "",
+    images: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+  attempt = makeAttempt(question.id);
+  expected = { question: null, attempt: null };
+  dirty = false;
+  renderEditor();
+  message("新题目可填写文字、上传图片，或同时提供。正文请输入文字。");
+}
+function fillKinds() {
+  const task = byId("questionTask").value;
+  byId("questionKind").innerHTML = Object.entries(WritingLab.KINDS[task])
+    .map(([key, label]) => `<option value="${key}">${label}</option>`)
+    .join("");
+}
+function lockedQuestion() {
+  return workspace.attempts.some(
+    (item) => item.questionId === question.id && item.status !== "draft",
+  );
+}
+function updateLocks() {
+  const locked = busy || saving;
+  for (const element of document.querySelectorAll("button,input,select,textarea"))
+    element.disabled = locked;
+  byId("cancelAnalysis").hidden = !busy;
+  byId("cancelAnalysis").disabled = !busy;
+  for (const element of byId("questionFields").querySelectorAll("input,select,textarea"))
+    element.disabled = locked || lockedQuestion();
+  byId("essayText").readOnly = attempt.analyses.length > 0;
+  byId("loadEssay").disabled = locked || attempt.analyses.length > 0;
+  byId("saveDraft").disabled = locked || attempt.analyses.length > 0;
+  byId("saveEssay").disabled = locked || attempt.analyses.length > 0;
+  renderImages();
+}
+function renderImages() {
+  byId("questionPreview").innerHTML = question.images
+    .map(
+      (image, index) =>
+        `<div class="image-card"><img src="${image.dataUrl}" alt="题图${index + 1}，点击放大" tabindex="0" role="button" data-zoom="${image.id}"><small>题图 ${index + 1}</small>${lockedQuestion() ? "" : `<button type="button" data-remove-image="${image.id}" ${busy ? "disabled" : ""}>移除</button>`}</div>`,
+    )
+    .join("");
+}
+function renderList() {
+  const query = byId("workspaceSearch").value.toLowerCase().trim();
+  const taskFilter = byId("filterTask").value;
+  const statusFilter = byId("filterStatus").value;
+  const kindFilter = byId("filterKind").value;
+  const questions = new Map(workspace.questions.map((item) => [item.id, item]));
+  const rows = [...workspace.attempts]
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .filter((item) => {
+      const topic = questions.get(item.questionId);
+      return (
+        (taskFilter === "all" || topic.task === taskFilter) &&
+        (statusFilter === "all" || item.status === statusFilter) &&
+        (kindFilter === "all" || topic.kind === kindFilter) &&
+        (!query ||
+          [topic.title, topic.topic, topic.promptText, item.essay]
+            .join(" ")
+            .toLowerCase()
+            .includes(query))
+      );
+    });
+  byId("attemptList").innerHTML =
+    rows
+      .map((item) => {
+        const topic = questions.get(item.questionId);
+        const number =
+          workspace.attempts
+            .filter((other) => other.questionId === item.questionId)
+            .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+            .findIndex((other) => other.id === item.id) + 1;
+        return `<button class="entry ${item.id === attempt?.id ? "active" : ""}" data-attempt="${item.id}"><strong>${escapeText(topic.title || "未命名题目")}</strong><small>${topic.task} · ${WritingLab.KINDS[topic.task][topic.kind]} · 第${number}次</small><small>${labels[item.status]} · ${topic.images.length}张题图 · ${item.updatedAt.slice(0, 10)}</small></button>`;
+      })
+      .join("") || '<p class="hint">尚无匹配作答。可新建题目或导入工作区备份。</p>';
+}
+function renderResults() {
+  const latest = attempt.analyses.at(-1);
+  byId("resultPanel").hidden = !latest;
+  if (!latest) return;
+  byId("analysisHistory").textContent =
+    `共${attempt.analyses.length}次分析 · 最新模型 ${latest.model || "外部结果"} · ${latest.createdAt.slice(0, 16).replace("T", " ")}`;
+  byId("analysisSummary").textContent = latest.result.summary;
+  byId("openReport").href = "review/index.html#" + encodeURIComponent("local-" + attempt.id);
+}
+function renderEditor() {
+  byId("questionTask").value = question.task;
+  fillKinds();
+  byId("questionKind").value = question.kind;
+  byId("questionTitle").value = question.title;
+  byId("questionTopic").value = question.topic;
+  byId("questionText").value = question.promptText;
+  byId("essayText").value = attempt.essay;
+  countWords();
+  renderList();
+  renderResults();
+  updateLocks();
+}
+function countWords() {
+  const text = byId("essayText").value.trim();
+  byId("essayWords").textContent = (text ? text.split(/\s+/).length : 0) + " words";
+}
+async function saveAttempt(status) {
+  if (saving) throw new Error("正在保存，请稍候。");
+  saving = true;
+  updateLocks();
+  try {
+    const nextQuestion = structuredClone(question);
+    const nextAttempt = structuredClone(attempt);
+    if (!lockedQuestion()) {
+      Object.assign(nextQuestion, {
+        title: byId("questionTitle").value,
+        topic: byId("questionTopic").value,
+        task: byId("questionTask").value,
+        kind: byId("questionKind").value,
+        promptText: byId("questionText").value,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    nextAttempt.essay = byId("essayText").value;
+    nextAttempt.status = nextAttempt.analyses.length ? "analyzed" : status;
+    nextAttempt.updatedAt = new Date().toISOString();
+    WritingLab.validateQuestion(nextQuestion);
+    WritingLab.validateAttempt(nextAttempt, nextQuestion);
+    await WritingStore.savePair(nextQuestion, nextAttempt, expected);
+    question = nextQuestion;
+    attempt = nextAttempt;
+    expected = { question: question.updatedAt, attempt: attempt.updatedAt };
+    workspace = await WritingStore.load();
+    dirty = false;
+    renderEditor();
+    message("已保存到当前浏览器，题图和文字作答关联在同一题目下。");
+    return { question: structuredClone(question), attempt: structuredClone(attempt) };
+  } finally {
+    saving = false;
+    updateLocks();
+  }
+}
+function readConfig() {
+  const value = {
+    protocol: byId("apiProtocol").value,
+    endpoint: byId("apiEndpoint").value.trim(),
+    model: byId("apiModel").value.trim(),
+    authMode: byId("apiAuth").value,
+    vision: byId("apiVision").checked,
+    temperature: byId("apiTemperature").value === "" ? null : Number(byId("apiTemperature").value),
+    tokenParameter: byId("apiTokenParameter").value,
+    maxTokens: byId("apiMaxTokens").value === "" ? null : Number(byId("apiMaxTokens").value),
+    timeoutSeconds: Number(byId("apiTimeout").value),
+    jsonMode: byId("apiJsonMode").checked,
+    promptOverride:
+      byId("reviewPrompt").value === WritingLab.DEFAULT_PROMPT ? "" : byId("reviewPrompt").value,
+  };
+  const config = WritingLab.configFrom(value);
+  if (config.endpoint) WritingLab.validateEndpoint(config.endpoint);
+  const key = byId("apiKey").value;
+  if (key && JSON.stringify(config).includes(key))
+    throw new Error("配置内容中包含当前Key，请从URL或提示词中移除后再保存。");
+  return config;
+}
+function fillConfig(value) {
+  const config = WritingLab.configFrom(value);
+  byId("apiProtocol").value = config.protocol;
+  byId("apiEndpoint").value = config.endpoint;
+  byId("apiModel").value = config.model;
+  byId("apiAuth").value = config.authMode;
+  byId("apiVision").checked = config.vision;
+  byId("apiTemperature").value = config.temperature ?? "";
+  byId("apiTokenParameter").value = config.tokenParameter;
+  byId("apiMaxTokens").value = config.maxTokens ?? "";
+  byId("apiTimeout").value = config.timeoutSeconds;
+  byId("apiJsonMode").checked = config.jsonMode;
+  byId("reviewPrompt").value = config.promptOverride || WritingLab.DEFAULT_PROMPT;
+}
+async function attachAnalysis(result, model, endpointOrigin) {
+  WritingLab.validateAnalysis(result, attempt.essay, question.task);
+  const updated = structuredClone(attempt);
+  updated.analyses.push({
+    id: "r-" + crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+    model,
+    endpointOrigin,
+    result,
+  });
+  updated.status = "analyzed";
+  updated.updatedAt = new Date().toISOString();
+  await WritingStore.savePair(question, updated, expected);
+  attempt = updated;
+  expected.attempt = attempt.updatedAt;
+  workspace = await WritingStore.load();
+  renderEditor();
+}
+async function analyze() {
+  if (busy) return;
+  let timeout;
+  let timedOut = false;
+  const apiKey = byId("apiKey").value.trim();
+  try {
+    await saveAttempt("saved");
+    const config = readConfig();
+    const endpoint = WritingLab.validateEndpoint(config.endpoint);
+    if (config.authMode === "bearer" && !apiKey)
+      throw new Error("请先输入API Key，或选择无需鉴权的服务。");
+    const body = WritingLab.makeRequest(question, attempt, config);
+    busy = true;
+    controller = new AbortController();
+    updateLocks();
+    byId("analysisStatus").classList.remove("error");
+    byId("analysisStatus").textContent =
+      `正在发送当前题目、${question.images.length}张题图和作文到 ${endpoint.origin}，模型 ${config.model}。`;
+    timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, config.timeoutSeconds * 1000);
+    const headers = { "Content-Type": "application/json" };
+    if (config.authMode === "bearer") headers.Authorization = "Bearer " + apiKey;
+    const response = await fetch(config.endpoint, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+      signal: controller.signal,
+      credentials: "omit",
+      redirect: "error",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+    });
+    if (!response.ok)
+      throw new Error(
+        `接口返回HTTP ${response.status}。请检查鉴权、模型、额度与服务商支持的参数。`,
+      );
+    const raw = await response.text();
+    if (raw.length > 4000000) throw new Error("接口结果过大，未导入。");
+    const result = WritingLab.parseResponse(JSON.parse(raw), attempt.essay, question.task, apiKey);
+    if (controller.signal.aborted) throw new DOMException("Cancelled", "AbortError");
+    await attachAnalysis(result, config.model, endpoint.origin);
+    byId("analysisStatus").textContent =
+      "分析已保存。可打开彩色复盘查看四项估分、逐句建议与改写。AI估分仅供学习参考。";
+  } catch (error) {
+    let detail =
+      error.name === "AbortError"
+        ? timedOut
+          ? "请求超时，已有作答已保存。"
+          : "已取消分析，已有作答已保存。"
+        : error.message;
+    if (error instanceof TypeError)
+      detail = "无法连接接口。请检查地址、网络与服务商的浏览器跨域支持，也可使用终端入口。";
+    if (apiKey) detail = detail.split(apiKey).join("[redacted]");
+    byId("analysisStatus").textContent = detail;
+    byId("analysisStatus").classList.add("error");
+    byId("apiDetails").open = true;
+  } finally {
+    clearTimeout(timeout);
+    busy = false;
+    controller = null;
+    updateLocks();
+  }
+}
+async function imageFromFile(file) {
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)
+    throw new Error("题图应为5 MB以内的PNG、JPEG或WebP。");
+  const bitmap = await createImageBitmap(file);
+  try {
+    if (bitmap.width * bitmap.height > 30000000)
+      throw new Error("图片分辨率过高，请裁剪到题目区域后再上传。");
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    canvas.getContext("2d").drawImage(bitmap, 0, 0);
+    return { id: "image-" + crypto.randomUUID(), dataUrl: canvas.toDataURL(file.type, 0.95) };
+  } finally {
+    bitmap.close();
+  }
+}
+async function jsonFile(input, maxSize = 120000000) {
+  const file = input.files[0];
+  if (!file || file.size > maxSize) throw new Error("请选择有效的JSON文件，文件大小超过限制。");
+  return JSON.parse(await file.text());
+}
+function handle(action) {
+  return async (event) => {
+    try {
+      await action(event);
+    } catch (error) {
+      message(error.message, true);
+    }
+  };
+}
+byId("essayForm").addEventListener(
+  "submit",
+  handle(async (event) => {
+    event.preventDefault();
+    await saveAttempt("saved");
+  }),
+);
+byId("essayForm").addEventListener("input", () => {
+  dirty = true;
+  countWords();
+  message("有未保存的编辑。可以先保存草稿，稍后继续。");
+});
+byId("questionTask").addEventListener("change", fillKinds);
+byId("newQuestion").addEventListener("click", newQuestion);
+byId("saveDraft").addEventListener(
+  "click",
+  handle(() => saveAttempt("draft")),
+);
+byId("newAttempt").addEventListener(
+  "click",
+  handle(async () => {
+    if (!discardChanges()) return;
+    if (!workspace.questions.some((item) => item.id === question.id))
+      throw new Error("请先保存这道题目。");
+    attempt = makeAttempt(question.id);
+    expected.attempt = null;
+    dirty = false;
+    renderEditor();
+    message("已为同一道题新建作答，题目和图片继续复用。");
+  }),
+);
+byId("copyAttempt").addEventListener("click", () => {
+  if (!discardChanges()) return;
+  attempt = makeAttempt(question.id, byId("essayText").value);
+  expected.attempt = null;
+  dirty = true;
+  renderEditor();
+  message("已复制为新作答，先前的原文和分析保留在列表中。");
+});
+byId("attemptList").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-attempt]");
+  if (!button || !discardChanges()) return;
+  attempt = structuredClone(workspace.attempts.find((item) => item.id === button.dataset.attempt));
+  question = structuredClone(workspace.questions.find((item) => item.id === attempt.questionId));
+  expected = { question: question.updatedAt, attempt: attempt.updatedAt };
+  dirty = false;
+  renderEditor();
+  message(
+    attempt.analyses.length ? "当前作答已分析。修改正文时请先复制为新作答。" : "已载入题目及作答。",
+  );
+});
+for (const id of ["workspaceSearch", "filterTask", "filterStatus", "filterKind"])
+  byId(id).addEventListener("input", renderList);
+byId("questionImages").addEventListener(
+  "change",
+  handle(async (event) => {
+    const files = [...event.target.files];
+    const targetQuestion = question.id;
+    try {
+      if (question.images.length + files.length > 5) throw new Error("每道题最多5张图片。");
+      const images = await Promise.all(files.map(imageFromFile));
+      if (question.id !== targetQuestion) throw new Error("题目已切换，请为当前题目重新选择图片。");
+      const updated = { ...question, images: [...question.images, ...images] };
+      WritingLab.validateQuestion(updated);
+      question.images = updated.images;
+      dirty = true;
+      renderImages();
+      message("题图已载入预览，保存草稿或作答后可跨刷新保留。");
+    } finally {
+      event.target.value = "";
+    }
+  }),
+);
+byId("questionPreview").addEventListener("click", (event) => {
+  const imageId = event.target.dataset.zoom;
+  if (imageId) {
+    byId("zoomedQuestion").src = question.images.find((image) => image.id === imageId).dataUrl;
+    byId("questionZoom").showModal();
+  }
+  const removeId = event.target.dataset.removeImage;
+    if (removeId && !lockedQuestion() && !busy && !saving) {
+    question.images = question.images.filter((image) => image.id !== removeId);
+    dirty = true;
+    renderImages();
+  }
+});
+byId("closeQuestionZoom").addEventListener("click", () => byId("questionZoom").close());
+byId("loadEssay").addEventListener("click", () => byId("essayFile").click());
+byId("essayFile").addEventListener(
+  "change",
+  handle(async (event) => {
+    const targetAttempt = attempt.id;
+    const file = event.target.files[0];
+    if (!file || file.size > 120000 || !/\.(txt|md)$/i.test(file.name))
+      throw new Error("正文只接受文本或Markdown文件。");
+    const text = await file.text();
+    if (attempt.id !== targetAttempt) throw new Error("作答已切换，请重新选择正文文件。");
+    byId("essayText").value = text;
+    event.target.value = "";
+    dirty = true;
+    countWords();
+  }),
+);
+byId("exportWorkspace").addEventListener(
+  "click",
+  handle(async () => downloadFile("writing-workspace.json", await WritingStore.load())),
+);
+byId("importWorkspace").addEventListener(
+  "change",
+  handle(async (event) => {
+    try {
+      const incoming = await jsonFile(event.target);
+      await WritingStore.merge(incoming);
+      workspace = await WritingStore.load();
+      renderList();
+      message("资料已合并，同ID的不同内容会拒绝覆盖。");
+    } finally {
+      event.target.value = "";
+    }
+  }),
+);
+byId("saveConfig").addEventListener(
+  "click",
+  handle(() => {
+    localStorage.setItem(configKey, JSON.stringify(readConfig()));
+    message("已保存不含Key的接口配置。");
+  }),
+);
+byId("exportConfig").addEventListener(
+  "click",
+  handle(() => downloadFile("writing-api-config.json", readConfig())),
+);
+byId("importConfig").addEventListener(
+  "change",
+  handle(async (event) => {
+    try {
+      fillConfig(await jsonFile(event.target, 200000));
+      message("配置已载入，API Key需单独填写。");
+    } finally {
+      event.target.value = "";
+    }
+  }),
+);
+byId("resetPrompt").addEventListener("click", () => {
+  byId("reviewPrompt").value = WritingLab.DEFAULT_PROMPT;
+});
+byId("analyzeEssay").addEventListener("click", analyze);
+byId("cancelAnalysis").addEventListener("click", () => controller?.abort());
+byId("exportRequest").addEventListener(
+  "click",
+  handle(async () => {
+    await saveAttempt("saved");
+    const config = readConfig();
+    // A request export is useful before choosing a provider, so use a local-only placeholder for validation.
+    const requestConfig = { ...config, model: config.model || "MODEL_ID", vision: true };
+    downloadFile(
+      "writing-review-request.json",
+      WritingLab.makeRequest(question, attempt, requestConfig),
+    );
+    message("已导出题目、题图、正文和批改提示词，请交给你选择的AI工具使用。");
+  }),
+);
+byId("importAnalysis").addEventListener(
+  "change",
+  handle(async (event) => {
+    try {
+      await saveAttempt("saved");
+      const result = await jsonFile(event.target, 4000000);
+      await attachAnalysis(result, "外部结果", "");
+      message("AI结果已校验并导入。");
+    } finally {
+      event.target.value = "";
+    }
+  }),
+);
+window.addEventListener("beforeunload", (event) => {
+  if (dirty) {
+    event.preventDefault();
+    event.returnValue = "";
+  }
+});
+async function initialize() {
+  const kinds = new Map();
+  for (const taskKinds of Object.values(WritingLab.KINDS))
+    for (const pair of Object.entries(taskKinds)) kinds.set(...pair);
+  byId("filterKind").innerHTML += [...kinds]
+    .map(([key, label]) => `<option value="${key}">${label}</option>`)
+    .join("");
+  fillConfig(WritingLab.DEFAULT_CONFIG);
+  try {
+    const stored = localStorage.getItem(configKey);
+    if (stored) fillConfig(JSON.parse(stored));
+    workspace = await WritingStore.load();
+    newQuestion();
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+initialize();
+
+    </script>
+  </body>
+</html>

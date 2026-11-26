@@ -32,14 +32,14 @@ def check():
     specification.loader.exec_module(builder)
     data = json.loads((ROOT / 'data' / 'review-library.json').read_text(encoding='utf-8'))
     builder.validate_library(data)
-    pages = [ROOT / 'index.html', ROOT / 'review' / 'index.html', ROOT / 'docs' / 'usage.html']
+    pages = [ROOT / 'index.html', ROOT / 'workspace.html', ROOT / 'review' / 'index.html', ROOT / 'docs' / 'usage.html', ROOT / 'docs' / 'terminal.html']
     pages.extend(sorted((ROOT / 'practice').glob('*.html')))
-    if len(pages) != 7:
-        raise ValueError('Expected a home page, review page, usage page and four practice pages.')
+    if len(pages) != 9:
+        raise ValueError('Expected home, workspace, review, two guides and four practice pages.')
     scripts = []
     for page in pages:
         text = page.read_text(encoding='utf-8')
-        if re.search(r'/\*__(?:REVIEW_DATA|REVIEW_CSS|REPORT_SCRIPT)__\*/', text):
+        if re.search(r'/\*__[A-Z_]+__\*/', text):
             raise ValueError(f'Unresolved build placeholder in {page.name}')
         parser = Links()
         parser.feed(text)
@@ -57,7 +57,7 @@ def check():
         r'[A-Za-z0-9._%+-]+@(?:qq|163|126)\.com'
     )
     for path in ROOT.rglob('*'):
-        if not path.is_file() or any(part in {'.git', '__pycache__'} for part in path.relative_to(ROOT).parts):
+        if not path.is_file() or any(part in {'.git', '__pycache__', 'local', 'exports', 'backups', 'node_modules'} for part in path.relative_to(ROOT).parts):
             continue
         if path.suffix in {'.html', '.json', '.js', '.css', '.md', '.yml', '.txt', '.py'}:
             if markers.search(path.read_text(encoding='utf-8')):
@@ -75,6 +75,8 @@ def check():
                 path = Path(scratch) / f'page-{index}.js'
                 path.write_text(script, encoding='utf-8')
                 subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
+        for path in (ROOT / 'assets').glob('*.js'):
+            subprocess.run([node, '--check', str(path)], check=True, capture_output=True)
     else:
         print('Node.js is unavailable. JavaScript syntax check skipped.')
     print(f'PASS: {len(pages)} pages, local links, embedded data, privacy markers and {len(scripts)} inline scripts.')

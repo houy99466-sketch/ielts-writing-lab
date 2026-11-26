@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>终端入口 · IELTS Writing Lab</title>
+    <style>
+      body {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 0 22px;
+        font:
+          17px/1.85 system-ui,
+          sans-serif;
+        color: #213f32;
+      }
+      pre {
+        overflow: auto;
+        background: #edf3ef;
+        padding: 16px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      code {
+        font-family: monospace;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      a {
+        color: #286547;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="../index.html">首页</a> · <a href="../workspace.html">网页录入</a>
+    <h1>在本地终端管理作文</h1>
+    <p>
+      下载仓库后，需要Python 3.10+和Node.js
+      18+。在仓库根目录执行命令。默认资料保存在被Git忽略的local目录，网页与终端共用工作区JSON格式。
+    </p>
+    <h2>初始化与录入</h2>
+    <pre>
+python scripts/writing_cli.py init
+python scripts/writing_cli.py add --title "图表练习" --task "Task 1" --kind chart --image local/question.png --essay-file local/essay.txt
+python scripts/writing_cli.py list</pre
+    >
+    <p>
+      题目文字可用<code>--question-text-file local/question.txt</code
+      >，图片可重复指定<code>--image</code>。两种方式可同时使用，作文正文必须是TXT或Markdown文本。对已有题目再写一次，可用list中返回的questionId配合<code>--question-id</code>。
+    </p>
+    <h2>配置与分析</h2>
+    <p>
+      复制<code>data/api-config.example.json</code>到<code>local/api-config.json</code>，填写服务商的完整请求URL和准确模型ID。有题图时将vision设为true，并选支持图片输入的模型。可设置超时、可选生成参数和自定义提示词。
+    </p>
+    <pre>python scripts/writing_cli.py analyze ATTEMPT_ID --config local/api-config.json</pre>
+    <p>
+      把ATTEMPT_ID替换为list返回的实际作答ID。Key通过终端隐藏输入，也可以通过<code>WRITING_LAB_API_KEY</code>环境变量提供。配置与资料文件中不存放Key。
+    </p>
+    <h2>导入、导出与私人网页</h2>
+    <pre>
+python scripts/writing_cli.py import local/browser-workspace.json
+python scripts/writing_cli.py export --output local/workspace-export.json
+python scripts/writing_cli.py build-private
+python -m http.server 8000 --bind 127.0.0.1 --directory local/site</pre
+    >
+    <p>
+      打开终端显示的地址即可查看私人站点。默认公开页面与题库保持独立。把导出的工作区JSON导入网页的“我的作文”，可以继续查看相同题目和分析记录。相同ID但内容不同的导入会拒绝覆盖。
+    </p>
+    <h2>使用外部AI工具</h2>
+    <pre>python scripts/writing_cli.py prompt ATTEMPT_ID --output local/request.json</pre>
+    <p>
+      请求文件包含批改提示词、题目、文字作答和题图。可交给支持该格式的AI工具，得到符合schema的JSON后，在网页导入AI结果。完整字段说明与使用方法见仓库README和docs/ai-workspace.md。
+    </p>
+  </body>
+</html>

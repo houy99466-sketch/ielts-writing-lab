@@ -7,7 +7,7 @@ function list() {
     k = $("kind").value;
   const arr = LIB.records.filter(
     (r) =>
-      (k === "all" || (k === "new" && r.new) || r.task === k) &&
+      (k === "all" || (k === "personal" && r.private) || (k === "new" && r.new) || r.task === k) &&
       (!q || r.title.toLowerCase().includes(q)),
   );
   $("listCount").textContent = arr.length + " / " + LIB.records.length + " 条档案";
@@ -56,7 +56,7 @@ function original() {
     $("words").textContent = "原文缺失";
     return;
   }
-  if (s.includes("![[")) {
+  if (s.includes("![[") && !current.private) {
     const names = [...s.matchAll(/!\[\[([^\]]+)\]\]/g)].map((m) => m[1]);
     $("original").innerHTML = names
       .filter((n) => LIB.images[n])
@@ -169,11 +169,11 @@ function scores() {
   $("scores").innerHTML = order
     .map((key) => {
       const row = ss.find((x) => x[0] === key);
-      return `<div><span>${key}</span><b>${row ? row[1] : "—"}</b></div>`;
+      return `<div><span>${key}</span><b>${row?.[1] ?? "—"}</b></div>`;
     })
     .join("");
   $("scoreEvidence").innerHTML = ss.length
-    ? ss.map(([a, b, c]) => `<p><strong>${a} ${b}：</strong>${esc(c)}</p>`).join("")
+    ? ss.map(([a, b, c]) => `<p><strong>${a} ${b ?? "—"}：</strong>${esc(c)}</p>`).join("")
     : current.scoreMarkdown
       ? '<details><summary>查看原评分记录</summary><div class="md">' +
         md(current.scoreMarkdown) +
@@ -201,13 +201,15 @@ function render() {
   $("meta").textContent = [
     current.recordDate,
     current.time,
-    isReference ? "学习参考资料" : "人工批改记录",
+    isReference ? "学习参考资料" : current.private ? "个人作答 · AI估分供参考" : "人工批改记录",
   ]
     .filter(Boolean)
     .join(" · ");
   $("dataNotice").textContent = isReference
     ? "参考稿供学习表达与组织方式使用。近义词需结合具体语境，来源与许可详见项目说明。"
-    : "示例用于演示人工批改记录。页面本身不自动评分。";
+    : current.private
+      ? "此作答来自当前浏览器的个人资料库。AI估分不代表官方考试结果。"
+      : "示例用于演示人工批改记录。";
   const scoreRows = current.scores?.length ? current.scores : current.reportScores || [];
   const assessment = current.new
     ? current.summary
@@ -216,13 +218,12 @@ function render() {
       : current.originalTranscript
         ? "原文已按保存的截图转录，可点击高亮词语查看近义词和搭配。原始截图仍独立保存，可在左侧缩略图中放大查看；历史评分未重新评定。"
         : current.summary;
-  $("summary").innerHTML = "<p>" + esc(assessment) + "</p>";
+  $("summary").innerHTML = "<p>" + esc(assessment).replace(/\n/g, "<br>") + "</p>";
   let prompt = current.prompt
     .replace(/!\[\[[^\]]+\]\]/g, "")
     .trim()
-    .replace(/^>\s*/gm, "")
-    .split("\n\n")[0];
-  $("prompt").innerHTML = md(prompt);
+    .replace(/^>\s*/gm, "");
+  $("prompt").innerHTML = prompt ? md(prompt) : '<span class="noimage">此题以图片提供，请查看下方题目附图。</span>';
   let pics = [...current.prompt.matchAll(/!\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)].map((m) => m[1]);
   if (current.originalTranscript)
     pics.push(...[...current.original.matchAll(/!\[\[([^\]]+)\]\]/g)].map((m) => m[1]));

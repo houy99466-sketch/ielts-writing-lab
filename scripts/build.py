@@ -51,11 +51,13 @@ def validate_library(library):
             if image not in library['images']:
                 raise ValueError(f'Missing image: {image}')
     for image in library['images'].values():
-        if not isinstance(image, str) or not image.startswith(('data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/svg+xml;base64,')):
-            raise ValueError('Images must be embedded PNG, JPEG or SVG data URLs.')
+        if not isinstance(image, str) or not image.startswith(('data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/webp;base64,', 'data:image/svg+xml;base64,')):
+            raise ValueError('Images must be embedded PNG, JPEG, WebP or SVG data URLs.')
 
 
-def build(data_path):
+def build(data_path, output_directory=ROOT):
+    output_directory = Path(output_directory)
+    output_directory.mkdir(parents=True, exist_ok=True)
     library = json.loads(data_path.read_text(encoding='utf-8'))
     validate_library(library)
     source = ROOT / 'src' / 'review'
@@ -66,20 +68,36 @@ def build(data_path):
     payload = json.dumps(library, ensure_ascii=False).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
     script = script.replace('"__REVIEW_DATA__"', payload)
     page = shell.replace('/*__REVIEW_CSS__*/', styles).replace('/*__REPORT_SCRIPT__*/', script)
-    (ROOT / 'review').mkdir(exist_ok=True)
-    (ROOT / 'review' / 'index.html').write_text(page, encoding='utf-8')
-    (ROOT / 'practice').mkdir(exist_ok=True)
+    (output_directory / 'review').mkdir(exist_ok=True)
+    (output_directory / 'review' / 'index.html').write_text(page, encoding='utf-8')
+    (output_directory / 'practice').mkdir(exist_ok=True)
     for exercise in (ROOT / 'src' / 'practice').glob('set-*.html'):
-        shutil.copyfile(exercise, ROOT / 'practice' / exercise.name)
+        shutil.copyfile(exercise, output_directory / 'practice' / exercise.name)
     home = (ROOT / 'src' / 'index.html').read_text(encoding='utf-8')
     home = home.replace('/*__GUIDE_CSS__*/', (ROOT / 'src' / 'guide.css').read_text(encoding='utf-8'))
     home = home.replace('/*__GUIDE_SCRIPT__*/', (ROOT / 'src' / 'guide.js').read_text(encoding='utf-8'))
-    (ROOT / 'index.html').write_text(home, encoding='utf-8')
+    (output_directory / 'index.html').write_text(home, encoding='utf-8')
+    assets = output_directory / 'assets'
+    assets.mkdir(exist_ok=True)
+    shared = (ROOT / 'src' / 'shared.js').read_text(encoding='utf-8')
+    prompt = (ROOT / 'prompts' / 'writing-review.md').read_text(encoding='utf-8')
+    schema = json.loads((ROOT / 'data' / 'analysis.schema.json').read_text(encoding='utf-8'))
+    shared = shared.replace('"__REVIEW_PROMPT__"', json.dumps(prompt, ensure_ascii=False))
+    shared = shared.replace('"__ANALYSIS_SCHEMA__"', json.dumps(schema, ensure_ascii=False))
+    (assets / 'writing-lab.js').write_text(shared, encoding='utf-8')
+    shutil.copyfile(ROOT / 'src' / 'workspace-store.js', assets / 'workspace-store.js')
+    composer = (ROOT / 'src' / 'workspace.html').read_text(encoding='utf-8')
+    composer = composer.replace('/*__WORKSPACE_CSS__*/', (ROOT / 'src' / 'workspace.css').read_text(encoding='utf-8'))
+    composer = composer.replace('/*__WORKSPACE_SCRIPT__*/', (ROOT / 'src' / 'workspace.js').read_text(encoding='utf-8'))
+    (output_directory / 'workspace.html').write_text(composer, encoding='utf-8')
+    if output_directory.resolve() != ROOT:
+        shutil.copytree(ROOT / 'docs', output_directory / 'docs', dirs_exist_ok=True)
     print(f'Built review with {len(library["records"])} records and four practice sets.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=ROOT / 'data' / 'review-library.json')
+    parser.add_argument('--output', type=Path, default=ROOT)
     arguments = parser.parse_args()
-    build(arguments.data)
+    build(arguments.data, arguments.output)

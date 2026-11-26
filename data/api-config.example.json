@@ -1,0 +1,13 @@
+{
+  "protocol": "chat-completions",
+  "endpoint": "",
+  "model": "",
+  "authMode": "bearer",
+  "vision": false,
+  "temperature": null,
+  "tokenParameter": "none",
+  "maxTokens": null,
+  "timeoutSeconds": 120,
+  "jsonMode": false,
+  "promptOverride": ""
+}

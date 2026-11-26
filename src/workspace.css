@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.65 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+  background: #f4f7f5;
+  color: #213e32;
+}
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 26px;
+  border-bottom: 1px solid #d9e4dd;
+  background: white;
+}
+h1 {
+  font-size: 24px;
+  margin: 0 auto 0 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 15px;
+}
+a {
+  color: #236a4b;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+.file-button,
+.action-link {
+  border: 1px solid #b7cfc0;
+  border-radius: 7px;
+  background: white;
+  color: #214f39;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button.primary {
+  background: #23573e;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  max-width: 1420px;
+  gap: 25px;
+  margin: auto;
+  padding: 25px;
+}
+aside {
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 125px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #d8e4dc;
+  border-radius: 12px;
+  background: white;
+}
+label {
+  display: block;
+  margin: 11px 0;
+}
+input:not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #b8cfc1;
+  border-radius: 6px;
+  padding: 9px;
+  background: white;
+  color: #233e32;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+.row,
+.filters {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.row > label,
+.filters > label {
+  flex: 1;
+  min-width: 130px;
+}
+fieldset,
+.panel {
+  min-width: 0;
+  border: 1px solid #d5e2d9;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  margin: 0 0 20px;
+}
+fieldset:disabled {
+  opacity: 0.85;
+}
+legend {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0 9px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  align-items: center;
+}
+.actions label {
+  margin: 0;
+}
+.hint {
+  font-size: 14px;
+  color: #5a7467;
+}
+.checkbox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+summary {
+  cursor: pointer;
+  color: #225c3e;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.images {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.image-card {
+  width: 160px;
+  padding: 7px;
+  background: #edf4ef;
+  border-radius: 8px;
+}
+.image-card img {
+  width: 146px;
+  height: 100px;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: white;
+}
+.image-card button {
+  padding: 3px 8px;
+  font-size: 14px;
+}
+.entry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  padding: 11px;
+}
+.entry.active {
+  background: #e6f2e9;
+  border-color: #357651;
+}
+.entry small {
+  display: block;
+  font-size: 13px;
+  color: #5c7566;
+}
+#workspaceStatus {
+  padding: 12px 15px;
+  background: #e6f0eb;
+  border-radius: 7px;
+  margin-top: 0;
+}
+#analysisStatus {
+  white-space: pre-wrap;
+}
+.error {
+  color: #aa2e2e;
+}
+#questionZoom {
+  width: min(1100px, 96vw);
+  max-height: 95vh;
+  border: 0;
+  border-radius: 10px;
+  padding: 16px;
+}
+#questionZoom::backdrop {
+  background: #122e3d99;
+}
+#questionZoom img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  margin: 12px auto;
+  object-fit: contain;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+  aside {
+    position: static;
+    height: auto;
+    max-height: 420px;
+  }
+  header {
+    padding: 14px;
+  }
+}

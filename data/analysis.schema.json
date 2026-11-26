@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "required": ["summary", "estimatedBand", "scores", "evidenceLimitations", "cards", "revision", "upgrade", "scope", "strengths", "expressions", "synonyms", "topicPhrases", "exercise"],
+  "properties": {
+    "summary": {"type": "string"},
+    "estimatedBand": {"type": ["number", "null"], "minimum": 0, "maximum": 9},
+    "scores": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [{"enum": ["TA", "TR", "CC", "LR", "GRA"]}, {"type": ["number", "null"], "minimum": 0, "maximum": 9}, {"type": "string"}]}},
+    "evidenceLimitations": {"type": "array", "items": {"type": "string"}},
+    "cards": {"type": "array", "maxItems": 30, "items": {"type": "object", "required": ["original", "corrected", "level", "note"], "properties": {"original": {"type": "string", "minLength": 1}, "corrected": {"type": "string"}, "level": {"enum": ["red", "orange", "blue", "green"]}, "note": {"type": "string"}}}},
+    "revision": {"type": "string"},
+    "upgrade": {"type": "string"},
+    "scope": {"type": "string"},
+    "strengths": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}},
+    "expressions": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}}},
+    "synonyms": {"type": "array", "items": {"type": "object", "required": ["source", "alternatives"], "properties": {"source": {"type": "string", "minLength": 1}, "alternatives": {"type": "array", "items": {"type": "string"}}}}},
+    "topicPhrases": {"type": "array", "items": {"type": "object", "required": ["source", "category", "meaning", "example"], "properties": {"source": {"type": "string", "minLength": 1}, "category": {"type": "string"}, "meaning": {"type": "string"}, "example": {"type": "string"}}}},
+    "exercise": {"type": "string"}
+  },
+  "additionalProperties": false
+}
