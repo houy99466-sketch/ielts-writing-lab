@@ -1,0 +1,48 @@
+.guide-trigger {
+  border: 1px solid #b4cabd;
+  background: white;
+  color: #254d3d;
+  font: inherit;
+  padding: 6px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 18px;
+}
+.guide {
+  max-width: 640px;
+  width: calc(100% - 36px);
+  border: 1px solid #c7d8ce;
+  border-radius: 18px;
+  padding: 30px;
+  color: #233e31;
+  background: white;
+  box-shadow: 0 20px 80px #102f3540;
+}
+.guide::backdrop {
+  background: #142c3c88;
+}
+.guide h2 {
+  margin: 0 0 14px;
+  font-size: 27px;
+}
+.guide ol {
+  padding-left: 25px;
+  margin: 20px 0;
+}
+.guide li {
+  margin: 13px 0;
+}
+.guide small {
+  display: block;
+  color: #5c7066;
+  font-size: 14px;
+}
+.guide .start {
+  background: #234f3c;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font: inherit;
+  cursor: pointer;
+}

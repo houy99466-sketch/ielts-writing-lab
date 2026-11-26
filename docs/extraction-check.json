@@ -1,0 +1,22 @@
+{
+  "exercise_scripts_preserved": [
+    {
+      "set": 1,
+      "script_sha256": "f24cd238e84526155c7048ab2ccfe2cfed145650a15ab522118688e7c05384d0"
+    },
+    {
+      "set": 2,
+      "script_sha256": "61ec4fb652d0bd4623b84cdec002864ef5ccb5005c16aaa10a7a0e58d11c3585"
+    },
+    {
+      "set": 3,
+      "script_sha256": "8735f5f9f55b2aa28b6d33343e46512fc9d21a01f1d7315af619b52b26d73562"
+    },
+    {
+      "set": 4,
+      "script_sha256": "f33b0b9892206e6479e930e9fd4a37fb1328fcbed03889f35ec6eb04ebfd7122"
+    }
+  ],
+  "demo_records": 2,
+  "demo_image": "Original SVG with invented data"
+}

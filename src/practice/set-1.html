@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1e463c" />
+    <title>从会说到会写 · 10月28日写作训练</title>
+    <style>
+      :root {
+        --ink: #233d35;
+        --muted: #68786e;
+        --green: #245849;
+        --paper: #f6f5ee;
+        --line: #dedfd3;
+        --light: #edf2df;
+        --gold: #b7743e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.75 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #c8894c;
+        outline-offset: 4px;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 20px max(24px, calc((100vw - 1100px) / 2));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .brand {
+        font-weight: 650;
+        letter-spacing: 0.08em;
+      }
+      .brand span {
+        font: italic 25px Georgia;
+        margin-right: 12px;
+      }
+      .date {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 24px 70px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.17em;
+        color: #7f8d67;
+        text-transform: uppercase;
+        margin: 0 0 12px;
+      }
+      h1 {
+        font:
+          normal 48px/1.2 Georgia,
+          "Microsoft YaHei",
+          serif;
+        margin: 0 0 18px;
+        letter-spacing: -1px;
+      }
+      h1 em {
+        color: var(--gold);
+        font-style: normal;
+      }
+      h2 {
+        font-size: 27px;
+        font-weight: 550;
+        line-height: 1.4;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 0 0 10px;
+      }
+      p {
+        margin: 0 0 15px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 260px;
+        gap: 40px;
+        align-items: center;
+        margin-bottom: 35px;
+      }
+      .hero p {
+        max-width: 680px;
+        color: var(--muted);
+      }
+      .session {
+        border-left: 2px solid #b5c392;
+        padding: 6px 0 6px 25px;
+      }
+      .session b {
+        font: 38px Georgia;
+      }
+      .session small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .session .accent {
+        color: var(--green);
+        margin-top: 12px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 25px 0;
+      }
+      .steps button {
+        border: 1px solid var(--line);
+        background: transparent;
+        text-align: left;
+        padding: 14px 16px;
+        border-radius: 9px;
+        color: var(--muted);
+      }
+      .steps button[aria-current="step"] {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      .steps small {
+        display: block;
+        font-size: 11px;
+        opacity: 0.8;
+      }
+      .steps strong {
+        font-weight: 500;
+      }
+      .panel {
+        animation: appear 0.2s ease;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0.3;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+        margin: 30px 0 20px;
+      }
+      .chip {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 5px 12px;
+        white-space: nowrap;
+      }
+      .intro {
+        color: var(--muted);
+        max-width: 800px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        padding: 28px;
+        border-radius: 12px;
+        margin: 18px 0;
+      }
+      .english {
+        font:
+          19px/1.9 Georgia,
+          "Times New Roman",
+          serif;
+        color: #25483a;
+      }
+      .model {
+        background: #ecf1e2;
+        border-color: #d5dfc4;
+      }
+      .model p:last-child {
+        margin-bottom: 0;
+      }
+      .model strong {
+        font-weight: normal;
+        background: #dce7bf;
+        padding: 1px 3px;
+      }
+      .role {
+        display: inline-block;
+        min-width: 58px;
+        margin-right: 10px;
+        color: #728157;
+        font:
+          11px "Microsoft YaHei",
+          sans-serif;
+        vertical-align: middle;
+      }
+      .learn-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .learn-grid .card {
+        margin: 0;
+        padding: 22px;
+      }
+      .learn-grid h3 {
+        font: 19px/1.5 Georgia;
+        margin: 6px 0 12px;
+      }
+      .learn-grid p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .pattern {
+        border-left: 3px solid #b3c486;
+        padding: 5px 0 5px 18px;
+        margin: 26px 0;
+      }
+      .pattern p {
+        margin: 5px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .hint {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--muted);
+        padding: 13px 16px;
+        background: #f1f3eb;
+        border-radius: 7px;
+        margin: 12px 0;
+      }
+      .number {
+        display: inline-block;
+        font: 26px Georgia;
+        color: #9ba582;
+        margin-right: 12px;
+      }
+      .qtop {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .qtop h3 {
+        margin: 0;
+        flex: 1;
+      }
+      .qkind {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 140px;
+        resize: vertical;
+        background: #fdfdf9;
+        border: 1px solid #d9dfcf;
+        border-radius: 8px;
+        padding: 16px;
+        font:
+          18px/1.8 Georgia,
+          "Microsoft YaHei",
+          serif;
+        color: var(--ink);
+      }
+      textarea:focus {
+        outline: 2px solid #a5bb83;
+        outline-offset: 2px;
+      }
+      .input-label {
+        font-size: 12px;
+        color: var(--muted);
+        display: block;
+        margin: 18px 0 8px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .count.warn {
+        color: #a26439;
+      }
+      .invalid {
+        border-color: #c2865c;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin: 26px 0;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--green);
+        padding: 11px 18px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .btn.primary {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+      }
+      .btn:hover {
+        filter: brightness(0.96);
+      }
+      .actions .right {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+      }
+      .checklist li {
+        margin: 8px 0;
+        font-size: 13px;
+      }
+      .checklist label {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        cursor: pointer;
+      }
+      .checklist input {
+        accent-color: var(--green);
+        margin-top: 6px;
+      }
+      .q5-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 20px 0;
+        background: #fafbf5;
+        border-radius: 8px;
+      }
+      .result-banner {
+        padding: 22px 25px;
+        background: #e8efdb;
+        border-radius: 10px;
+        border: 1px solid #cdddb7;
+        margin: 20px 0;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .compare section {
+        padding: 20px;
+        min-width: 0;
+      }
+      .compare section:first-child {
+        background: #fafaf6;
+        border-right: 1px solid var(--line);
+      }
+      .compare section:last-child {
+        background: #edf3e5;
+      }
+      .compare h4 {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        margin: 0 0 10px;
+      }
+      .compare p {
+        font:
+          17px/1.85 Georgia,
+          "Microsoft YaHei",
+          serif;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+      }
+      .explain {
+        font-size: 13px;
+        line-height: 1.9;
+        margin-top: 16px;
+      }
+      .explain b {
+        display: block;
+        color: var(--green);
+      }
+      .result-checks {
+        padding: 12px 16px;
+        border-left: 2px solid #b2c78e;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .result-checks ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .footer p {
+        font-size: 11px;
+        color: var(--muted);
+        width: 100%;
+        margin: 8px 0 0;
+      }
+      #saveStatus {
+        font-size: 11px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .error {
+        color: #a45a35 !important;
+      }
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #203f35;
+        color: white;
+        font-size: 13px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        max-width: 90vw;
+        z-index: 20;
+      }
+      details {
+        margin: 15px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+        color: var(--green);
+      }
+      .reflect {
+        padding: 18px;
+        background: #f1f3e9;
+        border-radius: 8px;
+      }
+      svg text {
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .session {
+          display: flex;
+          gap: 15px;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        .session .accent {
+          margin: 0;
+        }
+        .learn-grid {
+          grid-template-columns: 1fr;
+        }
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        .compare section:first-child {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+      @media (max-width: 550px) {
+        main {
+          padding: 25px 16px 50px;
+        }
+        header {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        .hero {
+          gap: 18px;
+          margin-bottom: 20px;
+        }
+        .steps {
+          gap: 5px;
+        }
+        .steps button {
+          padding: 12px 8px;
+        }
+        .steps small {
+          font-size: 9px;
+        }
+        .steps strong {
+          font-size: 12px;
+        }
+        .card {
+          padding: 20px 17px;
+        }
+        .panel-head {
+          gap: 10px;
+        }
+        h2 {
+          font-size: 23px;
+        }
+        .qtop {
+          flex-wrap: wrap;
+        }
+        .qkind {
+          width: 100%;
+          margin-left: 36px;
+        }
+        .english {
+          font-size: 18px;
+        }
+        .compare section {
+          padding: 16px;
+        }
+        #saveStatus {
+          margin-left: 0;
+          width: 100%;
+        }
+        .actions {
+          align-items: stretch;
+        }
+        .actions .right {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <details
+      id="history-review-module"
+      style="
+        max-width: 1440px;
+        margin: 14px auto;
+        padding: 12px 18px;
+        border: 1px solid #cad9ef;
+        border-radius: 9px;
+        background: #edf3fc;
+      "
+    >
+      <summary style="cursor: pointer; font-weight: bold">作文复盘中心</summary>
+      <p>
+        <a href="../review/index.html" target="_blank" rel="noopener">打开示例作文与彩色批改</a> ·
+        <a href="../index.html">返回首页</a>
+      </p>
+      <iframe
+        title="作文复盘中心"
+        src="../review/index.html"
+        loading="lazy"
+        style="width: 100%; height: 780px; border: 1px solid #cad9ef; background: white"
+      ></iframe>
+    </details>
+    <header>
+      <div class="brand"><span>W.</span>写作表达实验室</div>
+      <div class="date">2026.10.28 · DAY 01</div>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Learn → imitate → transfer</p>
+          <h1>从会说，<br />到<em>会写</em>。</h1>
+          <p>
+            今天不写一整篇。学会把“技术节省时间”写成有条件、有机制的解释，再换一个话题独立使用。
+          </p>
+        </div>
+        <div class="session">
+          <div><b>30</b> 分钟<small>核心训练 · 地图加练另约5分钟</small></div>
+          <small class="accent" id="progress">核心作答 0 / 4</small>
+        </div>
+      </div>
+      <nav class="steps" aria-label="训练步骤">
+        <button data-step="learn" aria-current="step">
+          <small>01 · 8 MIN</small><strong>学习新表达</strong></button
+        ><button data-step="imitate"><small>02 · 7 MIN</small><strong>模仿组织</strong></button
+        ><button data-step="transfer"><small>03 · 10 MIN</small><strong>换题迁移</strong></button
+        ><button data-step="review"><small>04 · 5 MIN</small><strong>提交与对照</strong></button>
+      </nav>
+      <section id="learn" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">01 / Notice the choices</p>
+            <h2>学的是表达关系，不是长句外形。</h2>
+          </div>
+          <span class="chip">先读，再解释</span>
+        </div>
+        <p class="intro">
+          看每句承担什么功能。读完后，用自己的话说清楚：技术节省时间，为什么不一定自动带来更长周末？
+        </p>
+        <div class="card model">
+          <p class="english">
+            <span class="role">观点</span>Technology can make a shorter working week possible.
+          </p>
+          <p class="english">
+            <span class="role">机制</span>Automated systems can
+            <strong>reduce the time employees spend on repetitive tasks</strong>.
+          </p>
+          <p class="english">
+            <span class="role">条件</span>If companies can
+            <strong>maintain output while reducing working hours</strong>, they could give staff
+            more time off.
+          </p>
+          <p class="english">
+            <span class="role">回扣</span>A longer weekend therefore depends on
+            <strong>translating productivity gains into more time off</strong>, rather than on
+            technology alone.
+          </p>
+        </div>
+        <div class="learn-grid">
+          <article class="card">
+            <p class="eyebrow">01 / 减少哪种耗时</p>
+            <h3>reduce the time spent on…</h3>
+            <p>减少花在……上的时间。也可说 reduce the time people spend on…。</p>
+            <p class="english">reduce the time spent on routine marking</p>
+            <p>动词用 spend time <b>on + 名词</b>，或 spend time <b>doing</b>。</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">02 / 同时维持与减少</p>
+            <h3>maintain X while reducing Y</h3>
+            <p>减少Y的同时维持X。两个动作由同一主体完成时，这种结构更清楚。</p>
+            <p class="english">maintain quality while reducing costs</p>
+            <p>不是所有效率提升都自动保证质量；论证时按需要加 if / can。</p>
+          </article>
+          <article class="card">
+            <p class="eyebrow">03 / 把收益兑现成结果</p>
+            <h3>translate A into B</h3>
+            <p>把A转化为B。用来解释抽象的提升怎样变成具体收益。</p>
+            <p class="english">translate time savings into individual support</p>
+            <p>不只是用难词：必须说明由谁、怎样完成转化。</p>
+          </article>
+        </div>
+        <div class="pattern">
+          <h3>同一组信息，可以有不同重点</h3>
+          <p class="english">If automation saves time, employers could reduce working hours.</p>
+          <p class="note">条件句：重点是“在什么条件下可以做什么”。</p>
+          <p class="english">
+            Although automation can save time, a longer weekend still requires changes in working
+            arrangements.
+          </p>
+          <p class="note">让步句：承认收益，再强调限制。不是前一句的“高级版”，而是重点不同。</p>
+        </div>
+        <details>
+          <summary>30秒语法观察：今天重点检查什么？</summary>
+          <p>
+            Automated <b>systems can reduce</b>…：情态动词后用原形。A longer weekend
+            <b>depends</b>…：单数主语。Time
+            <b>has been saved</b>：现在完成时被动。判断逻辑关系后，再检查主语、谓语和词形。
+          </p>
+        </details>
+        <div class="actions">
+          <span class="note">记住3个搭配，理解2种关系即可。</span
+          ><button class="btn primary" data-go="imitate">进入模仿练习 →</button>
+        </div>
+      </section>
+      <section id="imitate" class="panel" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">02 / Make it your own</p>
+            <h2>用新表达，组织自己的句子。</h2>
+          </div>
+          <span class="chip">3题 · 约7分钟</span>
+        </div>
+        <p class="intro">
+          可以回看学习材料。不要只改错句：把给出的意思重新组织成英文。每题参考写法将在整组提交后解锁。
+        </p>
+        <div id="imitateQuestions"></div>
+        <div class="actions">
+          <button class="btn" data-go="learn">← 回看材料</button
+          ><button class="btn primary" data-go="transfer">进入换题迁移 →</button>
+        </div>
+      </section>
+      <section id="transfer" class="panel" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">03 / Transfer, without copying</p>
+            <h2>换一个话题，还能写出来吗？</h2>
+          </div>
+          <span class="chip">核心1题＋可选1题</span>
+        </div>
+        <p class="intro">
+          核心题换到教学场景。尽量先不回看范例，独立完成；今天不需要写整篇。地图题是额外加练，可以跳过。
+        </p>
+        <div id="transferQuestions"></div>
+        <div class="actions">
+          <button class="btn" data-go="imitate">← 返回模仿</button
+          ><button class="btn primary" data-go="review">准备提交与对照 →</button>
+        </div>
+      </section>
+      <section id="review" class="panel" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">04 / Compare, then reflect</p>
+            <h2>先留下你的版本，再看参考。</h2>
+          </div>
+          <span class="chip">约5分钟</span>
+        </div>
+        <p class="intro">
+          开放题没有唯一答案。网页核对完成情况和词数，不自动判断语义、不换算雅思分数。提交会保留原答案快照；想继续批改，请导出后发回聊天。
+        </p>
+        <div id="submissionStatus" class="result-banner"></div>
+        <div class="actions">
+          <button class="btn" data-go="transfer">← 返回作答</button
+          ><button class="btn primary" id="submit">提交今天的练习 · 解锁参考</button>
+        </div>
+        <div id="results"></div>
+        <div class="reflect">
+          <label class="input-label" for="reflection"
+            >学习记录：今天你能主动使用的一个表达是什么？下一次准备在哪个新语境使用？（选填）</label
+          ><textarea
+            id="reflection"
+            rows="3"
+            placeholder="例如：translate time savings into…；下次用来讨论公共服务。"
+          ></textarea>
+        </div>
+      </section>
+      <footer class="footer">
+        <button class="btn" id="export">↓ 导出答案与批改稿</button
+        ><button class="btn" id="backup">备份全部记录</button
+        ><label class="btn" for="import">导入备份</label
+        ><input id="import" type="file" accept=".json,application/json" hidden /><span
+          id="saveStatus"
+          role="status"
+          >草稿保存在当前浏览器</span
+        >
+        <p>
+          单文件离线练习。请使用同一文件、同一浏览器继续；重要作答请导出备份。提交不会自动把答案发送到聊天。词数为近似英文词元统计，范围是练习提示，不作扣分依据。
+        </p>
+      </footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      "use strict";
+      const QUESTIONS = [
+        {
+          id: "q1",
+          title: "把收益与条件写出来",
+          kind: "模仿 · 两句",
+          prompt:
+            "写两句英文：① 自动系统可以减少员工处理重复任务的时间。② 如果同样的产出能够以更少的人工工时完成，雇主就可以考虑缩短工作周。",
+          target: "尝试使用 reduce the time spent on… 和 If…, … could…。不必逐字翻译。",
+          min: 25,
+          max: 50,
+          answer:
+            "Automated systems can reduce the time employees spend on repetitive tasks. If the same output can be maintained with fewer hours of human labour, employers could consider a shorter working week.",
+          why: "第一句说明节省什么；第二句给政策结论设条件。can/could 表示可能性，没有把技术进步写成自动兑现的休息。",
+          checks: [
+            "是否明确减少了哪一种耗时？",
+            "if 从句和主句是否都有主语、谓语？",
+            "could 后是否使用动词原形？",
+          ],
+        },
+        {
+          id: "q2",
+          title: "让步，还是条件？",
+          kind: "模仿 · 一句",
+          prompt:
+            "用 although 把两条信息组织成一句：Automation can save time. Workers will not necessarily have a longer weekend unless employers change their schedules. 保留“技术省时并不自动意味着长周末”这一重点。",
+          target: "although 后不要再用 but 连接同一个主句。可以改变措辞，也可拆分局部信息。",
+          min: 18,
+          max: 40,
+          answer:
+            "Although automation can save time, workers will not necessarily have a longer weekend unless employers change their schedules.",
+          why: "although 承认技术收益，主句指出限制，unless 说明需要改变安排。也可以写 Although automation can save time, a longer weekend still requires changes in working arrangements. 第二种更简洁。",
+          checks: [
+            "是否保留了“省时”和“长周末不自动发生”两层意思？",
+            "although 从句后是否接了完整主句？",
+            "是否避免把观点写成绝对的必然关系？",
+          ],
+        },
+        {
+          id: "q3",
+          title: "主动调用一个新搭配",
+          kind: "模仿 · 两句",
+          prompt:
+            "用 translate…into… 写一句：企业可以把一部分生产率提升转化为更多休息时间。再补一句具体解释：这可能意味着员工每周少工作一天，而不是仅仅要求他们生产更多。",
+          target:
+            "translate A into B 在这里表示“把A转化为B”。第二句要解释第一句，不只是重复“有益”。",
+          min: 25,
+          max: 50,
+          answer:
+            "Companies could translate part of their productivity gains into more time off for employees. This might mean allowing staff to work one fewer day each week rather than simply expecting them to produce more.",
+          why: "第一句使用新搭配；第二句把抽象的 time off 落到工作安排上。one fewer day 是示例，不是题目唯一允许的方案。也可用 use productivity gains to give employees more time off 表达同一机制。",
+          checks: [
+            "translate 的对象和 into 后的结果是否配对清楚？",
+            "第二句是否具体解释了更多休息是什么？",
+            "companies/this 与动词形式是否一致？",
+          ],
+        },
+        {
+          id: "q4",
+          title: "换题迁移：技术与教师",
+          kind: "独立迁移 · 四句短段",
+          prompt:
+            "新主题：Some schools use digital tools to mark routine exercises. How could this help teachers provide more individual support? 写4句、约60–85词，解释“节省批改时间怎样转化为个别辅导”。把它写成一种可能的安排，不声称所有学校已经这样做。",
+          target:
+            "四句依次完成：观点 → 机制 → 假设情境 → 回扣。自主选择表达；建议迁移至少2个今天的搭配或逻辑结构。不要讨论长周末、国家冲突或AI取代所有教师。",
+          min: 60,
+          max: 85,
+          answer:
+            "Digital tools could give teachers more time to support individual students. By marking routine exercises automatically, these tools may reduce the time teachers spend on repetitive tasks. For example, a teacher could use the time saved to explain a difficult concept to a small group of pupils. If schools deliberately allocate this time to individual support, technological efficiency can translate into more focused teaching rather than simply a larger workload.",
+          why: "这里迁移了“节省哪种时间→如何重新分配→具体受益”的关系。例子是假设，不是研究结论。表达可以完全不同；判断重点是机制是否完整、主题是否一致。参考段第四句同时写出实施条件和回扣。",
+          checks: [
+            "第一句是否直接回答“怎样帮助教师”？",
+            "中间是否写出时间怎样被重新分配？",
+            "例子是否具体且没有伪造数据？",
+            "最后是否回扣个别辅导，并说明需要安排？",
+          ],
+        },
+        {
+          id: "q5",
+          title: "可选加练：把变化写成比较",
+          kind: "地图迁移 · 三句",
+          optional: true,
+          prompt:
+            "根据下面的自制练习示意图写3句、约40–65词：① 旧储藏室被阅读区取代；② 阅读区东侧新增一间小组学习室；③ 西侧入口与南侧服务台保持不变。只描述已给变化，不添加年份、建设目的或设施所有权。",
+          target:
+            "尝试 has been replaced by、has been added/built、have remained unchanged。图为专项练习材料，不是剑桥真题。",
+          min: 40,
+          max: 65,
+          answer:
+            "The old storage room in the north has been replaced by a reading area. A group study room has also been added to the east of the reading area. Meanwhile, the entrance on the western side and the service desk in the south have remained unchanged.",
+          why: "先写替换，再写新增，最后对比保留项。storage room 是被替换的对象，不能反写；两个保留项作并列主语，使用 have。第二句也可写 A group study room has been built…。",
+          checks: [
+            "replaced by 的方向是否正确？",
+            "east/west/south 是否与图对应？",
+            "两个保留项的谓语是否用 have？",
+          ],
+        },
+      ];
+      const KEY = "ielts-expression-day-2026-10-28-v1";
+      const $ = (id) => document.getElementById(id),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      const wordCount = (s) =>
+        (String(s).match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*|\d+(?:,\d+)*/g) || []).length;
+      let state = {
+          version: 1,
+          day: "2026-10-28",
+          step: "learn",
+          answers: {},
+          checks: {},
+          reflection: "",
+          history: [],
+        },
+        timer,
+        storageFailed = false;
+      function valid(s) {
+        return (
+          !!s &&
+          s.version === 1 &&
+          s.day === "2026-10-28" &&
+          ["learn", "imitate", "transfer", "review"].includes(s.step) &&
+          s.answers &&
+          typeof s.answers === "object" &&
+          !Array.isArray(s.answers) &&
+          Object.entries(s.answers).every(
+            ([k, v]) =>
+              QUESTIONS.some((q) => q.id === k) && typeof v === "string" && v.length <= 12000,
+          ) &&
+          s.checks &&
+          typeof s.checks === "object" &&
+          !Array.isArray(s.checks) &&
+          Object.entries(s.checks).every(
+            ([k, v]) =>
+              QUESTIONS.some((q) => q.checks.some((_, i) => k === q.id + "-" + i)) &&
+              typeof v === "boolean",
+          ) &&
+          typeof s.reflection === "string" &&
+          s.reflection.length <= 12000 &&
+          Array.isArray(s.history) &&
+          s.history.length <= 10 &&
+          s.history.every(
+            (h) =>
+              h &&
+              typeof h.createdAt === "string" &&
+              !Number.isNaN(Date.parse(h.createdAt)) &&
+              h.answers &&
+              typeof h.answers === "object" &&
+              Object.entries(h.answers).every(
+                ([k, v]) =>
+                  QUESTIONS.some((q) => q.id === k) && typeof v === "string" && v.length <= 12000,
+              ) &&
+              QUESTIONS.filter((q) => !q.optional).every((q) => (h.answers[q.id] || "").trim()),
+          )
+        );
+      }
+      try {
+        let saved = localStorage.getItem(KEY);
+        if (saved) {
+          let parsed = JSON.parse(saved);
+          if (valid(parsed)) state = parsed;
+          else storageFailed = true;
+        }
+      } catch {
+        storageFailed = true;
+      }
+      function say(message) {
+        $("toast").textContent = message;
+        $("toast").hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").hidden = true), 4000);
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          storageFailed = false;
+          $("saveStatus").textContent = "✓ 草稿已保存";
+          $("saveStatus").classList.remove("error");
+        } catch {
+          storageFailed = true;
+          $("saveStatus").textContent = "无法自动保存 · 请导出备份";
+          $("saveStatus").classList.add("error");
+        }
+      }
+      function map() {
+        return `<svg class="q5-svg" role="img" aria-labelledby="mapTitle mapDesc" viewBox="0 0 760 290"><title id="mapTitle">图书馆局部布局，改造前与改造后</title><desc id="mapDesc">两张图均为上北下南左西右东。西侧入口及南侧服务台保留；北部旧储藏室被阅读区取代，阅读区东面空区新增小组学习室。</desc><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0 6 L3 0 L6 6" fill="#607b64"/></marker></defs><text x="38" y="30" fill="#61735c" font-size="14">改造前 · BEFORE</text><text x="410" y="30" fill="#61735c" font-size="14">改造后 · AFTER</text><g fill="none" stroke="#bac7ac" stroke-width="2"><rect x="40" y="60" width="300" height="195" rx="6"/><rect x="412" y="60" width="300" height="195" rx="6"/></g><g fill="#e8ecdd" stroke="#cbd3bf"><rect x="80" y="85" width="130" height="65" rx="4"/><rect x="80" y="192" width="210" height="40" rx="4"/><rect x="452" y="192" width="210" height="40" rx="4"/></g><g fill="#d8e7bf" stroke="#adc48b"><rect x="452" y="85" width="130" height="65" rx="4"/><rect x="594" y="85" width="95" height="65" rx="4"/></g><g font-size="13" text-anchor="middle" fill="#36543f"><text x="145" y="115">旧储藏室</text><text x="145" y="134">Storage</text><text x="517" y="115">阅读区</text><text x="517" y="134">Reading</text><text x="642" y="115">小组学习室</text><text x="642" y="134">Group study</text><text x="185" y="218">服务台 · Service desk</text><text x="557" y="218">服务台 · Service desk</text></g><g font-size="12" fill="#7c8b71"><text x="223" y="118">空区</text><text x="223" y="138">Open space</text></g><path d="M20 172 H58 M392 172 H430" stroke="#607b64" stroke-width="3"/><g font-size="11" fill="#61735c"><text x="5" y="195">入口 W</text><text x="377" y="195">入口 W</text><text x="347" y="62">N ↑</text><text x="718" y="62">N ↑</text><text x="200" y="277">S ↓</text><text x="573" y="277">S ↓</text></g></svg>`;
+      }
+      function question(q, i) {
+        return `<article class="card" id="card-${q.id}"><div class="qtop"><span class="number">${i + 1}</span><h3>${esc(q.title)}</h3><span class="qkind">${esc(q.kind)}${q.optional ? " · 可跳过" : ""}</span></div><p>${esc(q.prompt)}</p>${q.optional ? map() : ""}<div class="hint">${esc(q.target)}</div><label class="input-label" for="${q.id}">你的表达</label><textarea id="${q.id}" data-answer="${q.id}" maxlength="12000" rows="${q.id === "q4" ? 6 : 4}" spellcheck="false" placeholder="先表达清楚，再检查形式。">${esc(state.answers[q.id] || "")}</textarea><div class="meta"><span>建议 ${q.min}–${q.max} 词 · 不强制</span><span class="count" id="count-${q.id}"></span></div><ul class="checklist">${q.checks.map((c, n) => `<li><label><input type="checkbox" data-check="${q.id}-${n}" ${state.checks[q.id + "-" + n] ? "checked" : ""}>${esc(c)}</label></li>`).join("")}</ul></article>`;
+      }
+      $("imitateQuestions").innerHTML = QUESTIONS.slice(0, 3)
+        .map((q, i) => question(q, i))
+        .join("");
+      $("transferQuestions").innerHTML = QUESTIONS.slice(3)
+        .map((q, i) => question(q, i + 3))
+        .join("");
+      $("reflection").value = state.reflection;
+      function progress() {
+        let done = QUESTIONS.filter(
+          (q) => !q.optional && (state.answers[q.id] || "").trim(),
+        ).length;
+        $("progress").textContent = `核心作答 ${done} / 4`;
+        for (let q of QUESTIONS) {
+          const n = wordCount(state.answers[q.id] || "");
+          $("count-" + q.id).textContent = n + " words";
+          $("count-" + q.id).classList.toggle("warn", n > 0 && (n < q.min || n > q.max));
+        }
+        status();
+      }
+      function go(step, scroll = true) {
+        state.step = step;
+        document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== step));
+        document.querySelectorAll("[data-step]").forEach((b) => {
+          if (b.dataset.step === step) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        });
+        if (step === "review") results();
+        if (scroll)
+          window.scrollTo({
+            top: document.querySelector(".steps").offsetTop - 15,
+            behavior: "smooth",
+          });
+      }
+      document.querySelectorAll("[data-step],[data-go]").forEach((b) =>
+        b.addEventListener("click", () => {
+          go(b.dataset.step || b.dataset.go);
+          save();
+        }),
+      );
+      document.addEventListener("input", (e) => {
+        const id = e.target.dataset.answer;
+        if (id) {
+          state.answers[id] = e.target.value;
+          $("card-" + id).classList.remove("invalid");
+          progress();
+          save();
+        } else if (e.target.id === "reflection") {
+          state.reflection = e.target.value;
+          save();
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.dataset.check) {
+          state.checks[e.target.dataset.check] = e.target.checked;
+          save();
+        }
+      });
+      function status() {
+        const latest = state.history[0],
+          missing = QUESTIONS.filter(
+            (q) => !q.optional && !(state.answers[q.id] || "").trim(),
+          ).length;
+        let msg = missing
+          ? `还有 ${missing} 道核心题未作答。地图为选做；自查勾选不会被当成成绩。`
+          : "4道核心题已作答。提交后会保留快照，并显示你的答案、参考写法与比较要点。";
+        if (latest) {
+          const changed = QUESTIONS.some(
+            (q) => (latest.answers[q.id] || "") !== (state.answers[q.id] || ""),
+          );
+          msg += `<br>已有 ${state.history.length} 次提交。${changed ? "草稿已更新；下方对照仍为上次提交，重新提交可生成新快照。" : "下方显示最新提交的答案对照。"}`;
+        }
+        $("submissionStatus").innerHTML = msg;
+      }
+      function results() {
+        const a = state.history[0];
+        if (!a) {
+          $("results").innerHTML =
+            '<p class="note">提交后，这里会出现逐题对照。可以接受与参考不同但准确、完整的写法。</p>';
+          return;
+        }
+        $("results").innerHTML =
+          `<p class="note">提交时间：${esc(new Date(a.createdAt).toLocaleString("zh-CN"))} · 人工复核待完成，非自动评分。</p>` +
+          QUESTIONS.map(
+            (q, i) =>
+              `<article class="card"><div class="qtop"><span class="number">${i + 1}</span><h3>${esc(q.title)}</h3><span class="qkind">${(a.answers[q.id] || "").trim() ? wordCount(a.answers[q.id]) + "词" : "可选题未作答"}</span></div><p class="note">${esc(q.prompt)}</p><div class="compare"><section><h4>你的提交 · 原样保留</h4><p>${esc(a.answers[q.id] || "（未作答）")}</p></section><section><h4>一种可用写法 · 并非唯一答案</h4><p>${esc(q.answer)}</p></section></div><div class="explain"><b>比较重点</b>${esc(q.why)}</div><div class="result-checks"><ul>${q.checks.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div></article>`,
+          ).join("");
+      }
+      $("submit").addEventListener("click", () => {
+        const missing = QUESTIONS.filter((q) => !q.optional && !(state.answers[q.id] || "").trim());
+        if (missing.length) {
+          missing.forEach((q) => $("card-" + q.id).classList.add("invalid"));
+          go(missing[0].id === "q4" ? "transfer" : "imitate");
+          save();
+          $(missing[0].id).focus();
+          say(`请先完成 ${missing.length} 道核心题。`);
+          return;
+        }
+        state.history.unshift({
+          createdAt: new Date().toISOString(),
+          answers: { ...state.answers },
+        });
+        state.history = state.history.slice(0, 10);
+        save();
+        progress();
+        results();
+        say("已保留提交快照，参考写法已解锁。导出答案后可发回聊天批改。");
+      });
+      function download(name, body, type) {
+        let url = URL.createObjectURL(new Blob([body], { type })),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      $("backup").addEventListener("click", () =>
+        download(
+          "写作表达训练-2026-10-28-备份.json",
+          JSON.stringify(state, null, 2),
+          "application/json;charset=utf-8",
+        ),
+      );
+      $("export").addEventListener("click", () => {
+        const a = state.history[0],
+          answers = a ? a.answers : state.answers;
+        let md =
+          "# 2026-10-28 写作表达训练\n\n" +
+          (a ? "最新提交：" + a.createdAt : "当前未提交草稿") +
+          "\n开放题待人工批改；词数与勾选不代表正确率。\n\n";
+        for (let q of QUESTIONS) {
+          md += `## ${q.title}\n\n题目：${q.prompt}\n\n训练目标：${q.target}\n\n我的答案（${wordCount(answers[q.id] || "")}词）：\n${answers[q.id] || "（未作答）"}\n\n`;
+          if (a) md += `参考写法：\n${q.answer}\n\n比较重点：${q.why}\n\n`;
+        }
+        if (a && QUESTIONS.some((q) => (a.answers[q.id] || "") !== (state.answers[q.id] || ""))) {
+          md += "## 提交后修改的当前草稿（尚未重新提交）\n\n";
+          for (let q of QUESTIONS)
+            md += `### ${q.title}\n${state.answers[q.id] || "（未作答）"}\n\n`;
+        }
+        md += "## 学习记录\n" + state.reflection;
+        download("写作表达训练-2026-10-28-答案.md", md, "text/markdown;charset=utf-8");
+        say("答案已导出。请将文件发回聊天进行人工批改。");
+      });
+      $("import").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 2000000) throw Error("文件超过2MB");
+          const parsed = JSON.parse(await f.text());
+          if (!valid(parsed)) throw Error("不是本日训练的有效备份");
+          if (!confirm("导入会替换本页的草稿和提交记录。请确认当前记录已备份。")) return;
+          state = parsed;
+          save();
+          location.reload();
+        } catch (error) {
+          say("导入失败：" + error.message);
+        } finally {
+          e.target.value = "";
+        }
+      });
+      progress();
+      go(state.step, false);
+      if (storageFailed) {
+        $("saveStatus").textContent = "存储不可用或旧记录格式异常 · 请先导出备份";
+        $("saveStatus").classList.add("error");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#234e42" />
+    <title>第四组 · 准确结构与衔接</title>
+    <style>
+      :root {
+        --ink: #243e35;
+        --muted: #718074;
+        --paper: #f6f5ed;
+        --green: #234e42;
+        --line: #dfe3d6;
+        --pale: #edf2df;
+        --orange: #ad743d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.8 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      button,
+      textarea,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #bd8c52;
+        outline-offset: 3px;
+      }
+      header {
+        padding: 20px max(24px, calc((100vw - 1130px) / 2));
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 650;
+      }
+      .brand i {
+        font: italic 27px Georgia;
+        margin-right: 10px;
+      }
+      .date {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      main {
+        max-width: 1130px;
+        margin: auto;
+        padding: 35px 24px 70px;
+      }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        color: #87916c;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+      h1 {
+        font:
+          normal 42px/1.3 Georgia,
+          "Microsoft YaHei",
+          serif;
+        margin: 0 0 12px;
+      }
+      h1 em {
+        color: var(--orange);
+        font-style: normal;
+      }
+      h2 {
+        font-size: 25px;
+        font-weight: 550;
+        line-height: 1.4;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 12px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .hero p {
+        max-width: 650px;
+        font-size: 13px;
+      }
+      .progress {
+        flex-shrink: 0;
+        border-left: 2px solid #bac795;
+        padding: 10px 22px;
+      }
+      .progress strong {
+        font: 31px Georgia;
+        display: block;
+      }
+      .progress small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 26px;
+        align-items: start;
+      }
+      nav {
+        position: sticky;
+        top: 20px;
+        display: grid;
+        gap: 6px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+      }
+      nav button {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        padding: 13px;
+        text-align: left;
+      }
+      nav button[aria-current="step"] {
+        background: var(--green);
+        color: white;
+      }
+      nav b {
+        font: 19px Georgia;
+      }
+      nav span {
+        font-size: 13px;
+      }
+      nav small {
+        display: block;
+        font-size: 10px;
+        opacity: 0.7;
+      }
+      .nav-note {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 14px;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 26px;
+        margin-bottom: 18px;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 20px;
+        background: var(--pale);
+        color: #637847;
+        padding: 4px 11px;
+        font-size: 11px;
+        margin-bottom: 15px;
+      }
+      .formula {
+        font:
+          21px/1.65 Georgia,
+          "Times New Roman",
+          serif;
+        background: #eaf0dc;
+        border: 1px solid #d9e2c8;
+        padding: 18px;
+        border-radius: 8px;
+        margin: 15px 0;
+        color: #31583c;
+      }
+      .english {
+        font:
+          18px/1.85 Georgia,
+          "Times New Roman",
+          serif;
+      }
+      .example {
+        border-left: 2px solid #bdcba4;
+        padding: 5px 0 5px 16px;
+        margin: 20px 0;
+      }
+      .example p {
+        margin: 4px 0;
+      }
+      .example small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .chunks {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .chunks span {
+        font-size: 12px;
+        border: 1px solid #dce2cf;
+        border-radius: 6px;
+        padding: 5px 9px;
+        color: #65775a;
+      }
+      .target {
+        background: #f0f3e8;
+        padding: 12px 15px;
+        border-radius: 7px;
+        font-size: 12px;
+        color: #64765b;
+        margin: 12px 0;
+      }
+      .cn {
+        font-size: 17px;
+        line-height: 1.9;
+      }
+      .label {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        display: block;
+        margin: 18px 0 7px;
+      }
+      textarea {
+        width: 100%;
+        display: block;
+        border: 1px solid #dce1d0;
+        border-radius: 8px;
+        background: #fdfdf9;
+        padding: 15px;
+        font:
+          18px/1.8 Georgia,
+          "Microsoft YaHei",
+          serif;
+        color: var(--ink);
+        resize: vertical;
+        min-height: 120px;
+      }
+      textarea:focus {
+        outline: 2px solid #a9bd86;
+        outline-offset: 2px;
+      }
+      .counter {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: right;
+        margin: 7px 0 0;
+      }
+      .counter.warn {
+        color: #a66e3c;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 20px 0 0;
+      }
+      .btn {
+        border: 1px solid #d6ddc9;
+        background: transparent;
+        color: var(--green);
+        font-size: 12px;
+        padding: 11px 16px;
+        border-radius: 7px;
+      }
+      .btn.primary {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+      }
+      .feedback {
+        border-top: 1px dashed #d4dec6;
+        padding-top: 18px;
+        margin-top: 20px;
+      }
+      .feedback h4 {
+        font-size: 11px;
+        color: #71875d;
+        margin: 0 0 7px;
+      }
+      .feedback p {
+        font-size: 13px;
+      }
+      .feedback .english {
+        font-size: 17px;
+      }
+      .compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 12px 0;
+      }
+      .compare section {
+        padding: 17px;
+        min-width: 0;
+      }
+      .compare section:first-child {
+        background: #fafaf5;
+        border-right: 1px solid var(--line);
+      }
+      .compare section:last-child {
+        background: #edf3e3;
+      }
+      .compare p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          17px/1.8 Georgia,
+          "Microsoft YaHei",
+          serif;
+        margin: 0;
+      }
+      .notice {
+        border-left: 3px solid #a9bc84;
+        padding: 10px 16px;
+        color: #66765e;
+        font-size: 12px;
+        margin-bottom: 20px;
+      }
+      .cn-list {
+        padding-left: 25px;
+        margin: 12px 0 20px;
+      }
+      .cn-list li {
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .goal {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .functions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      .functions span {
+        font-size: 11px;
+        background: #edf2e1;
+        padding: 5px 11px;
+        border-radius: 20px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--green);
+        font-size: 13px;
+      }
+      details {
+        margin: 18px 0;
+      }
+      .drafts {
+        font:
+          16px/1.8 Georgia,
+          "Microsoft YaHei",
+          serif;
+        background: #f4f5ed;
+        padding: 16px;
+        border-radius: 7px;
+      }
+      .drafts p {
+        margin: 0 0 10px;
+      }
+      .map {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 20px 0;
+      }
+      .guide {
+        list-style: none;
+        padding: 0;
+        font-size: 13px;
+      }
+      .guide li {
+        margin: 9px 0;
+        padding-left: 12px;
+        border-left: 2px solid #c6d5b1;
+      }
+      .badge {
+        background: #edf2df;
+        color: #62794e;
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 11px;
+      }
+      .result-item {
+        padding: 17px 0;
+        border-top: 1px solid var(--line);
+      }
+      .result-item p {
+        font-size: 13px;
+      }
+      .result-item .english {
+        font-size: 17px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        margin-top: 24px;
+        padding-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .footer p {
+        font-size: 11px;
+        color: var(--muted);
+        width: 100%;
+        margin: 8px 0 0;
+      }
+      #saveStatus {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .error {
+        color: #a46138 !important;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #toast {
+        position: fixed;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--green);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 12px;
+        z-index: 20;
+        max-width: 90vw;
+      }
+      a {
+        color: var(--green);
+      }
+      svg text {
+        font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 175px 1fr;
+          gap: 18px;
+        }
+        .card {
+          padding: 22px;
+        }
+        .compare {
+          grid-template-columns: 1fr;
+        }
+        .compare section:first-child {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+      @media (max-width: 650px) {
+        header {
+          padding: 17px;
+        }
+        main {
+          padding: 25px 16px 50px;
+        }
+        .hero {
+          display: block;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        .progress {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 20px 0;
+        }
+        .layout {
+          display: block;
+        }
+        nav {
+          position: static;
+          display: flex;
+          overflow: auto;
+          gap: 5px;
+          margin-bottom: 22px;
+        }
+        nav button {
+          flex-shrink: 0;
+          padding: 10px;
+        }
+        nav small,
+        .nav-note {
+          display: none;
+        }
+        nav b {
+          font-size: 16px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        .card {
+          padding: 21px 17px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        .formula {
+          font-size: 19px;
+        }
+        .cn {
+          font-size: 16px;
+        }
+        #saveStatus {
+          width: 100%;
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <details
+      id="history-review-module"
+      style="
+        max-width: 1440px;
+        margin: 14px auto;
+        padding: 12px 18px;
+        border: 1px solid #cad9ef;
+        border-radius: 9px;
+        background: #edf3fc;
+      "
+    >
+      <summary style="cursor: pointer; font-weight: bold">作文复盘中心</summary>
+      <p>
+        <a href="../review/index.html" target="_blank" rel="noopener">打开示例作文与彩色批改</a> ·
+        <a href="../index.html">返回首页</a>
+      </p>
+      <iframe
+        title="作文复盘中心"
+        src="../review/index.html"
+        loading="lazy"
+        style="width: 100%; height: 780px; border: 1px solid #cad9ef; background: white"
+      ></iframe>
+    </details>
+    <header>
+      <div class="brand"><i>W.</i>写作表达实验室</div>
+      <span class="date">2026.10.29 · 第四组</span>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Connect the meaning. Then connect the sentences.</p>
+          <h1>把结构<em>写稳</em>，<br />把支持说具体。</h1>
+          <p class="muted">
+            今天主题：公共图书馆怎样支持学习。保留逐句到段落的流程，学习资源与环境的表达，复练ensure
+            that、allow…to…和并列条件。核心约30—35分钟。
+          </p>
+        </div>
+        <div class="progress">
+          <strong id="progress">0 / 5</strong
+          ><small>4个结构与衔接练习＋1个段落<br />小作文专项选做 · 3句／40—60词</small>
+        </div>
+      </div>
+      <div
+        class="notice"
+        style="
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+        "
+      >
+        <span
+          ><strong>小作文专项在这里</strong><br />数据比较 ·
+          只写3句、40—60词；完整数据与中文逐句给出。</span
+        ><button class="btn primary" data-go="map">直接进入小作文专项 →</button>
+      </div>
+      <div class="layout">
+        <aside>
+          <nav id="nav" aria-label="练习小节"></nav>
+          <p class="nav-note">
+            每节顺序：句式 → 例句 → 中文提示 → 自己写 → 提交本句。完整英文段落在段落提交后展示。
+          </p>
+        </aside>
+        <div id="content"></div>
+      </div>
+      <footer class="footer">
+        <button class="btn" id="export">↓ 导出本组答案</button
+        ><button class="btn" id="backup">备份本组JSON</button
+        ><label class="btn" for="import">导入本组备份</label
+        ><input type="file" id="import" accept="application/json,.json" hidden /><span
+          id="saveStatus"
+          role="status"
+          >草稿保存在当前浏览器</span
+        >
+        <p>
+          单文件离线使用；与前三组分别保存。开放题不自动判分。提交不会把答案发到聊天；请导出文件后发回批改。词数是练习提示，不强制凑词。同一文件位置和浏览器有助于继续作答，重要记录请导出备份。
+        </p>
+      </footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      "use strict";
+      const DATA = {
+          session: "2026-10-29-set-4",
+          units: [
+            {
+              id: "s1",
+              title: "让人获得原本难以负担的资源",
+              pattern: "A can enable B to access X that they might otherwise be unable to afford.",
+              meaning:
+                "enable somebody to do说明获得机会；that从句限定资源；otherwise在这里表示“如果没有前述帮助”。不必为了长度硬加从句，先写清哪种帮助。",
+              example:
+                "Shared laboratories can enable small businesses to use equipment that they might otherwise be unable to afford.",
+              exampleCN: "共享实验室可以让小企业使用原本可能无力负担的设备。",
+              prompt: "公共图书馆可以让低收入居民获取他们原本可能无力负担的学习资源。",
+              chunks: [
+                "residents on low incomes：低收入居民",
+                "access learning resources：获取学习资源",
+                "might otherwise be unable to afford：原本可能无力负担",
+              ],
+              target: "写1句，约18—28词。用enable…to…，再用that从句说明资源对这些居民的意义。",
+              min: 18,
+              max: 28,
+              reference:
+                "Public libraries can enable residents on low incomes to access learning resources that they might otherwise be unable to afford.",
+              why: "enable后接to access，不再加can。that指learning resources；otherwise承接没有图书馆帮助的情况。这里讨论一种可能收益，不声称所有低收入居民都买不起任何资源。",
+              check: "can enable residents to access…；they might be unable to afford…。",
+              bridge: "起点：指出图书馆提供哪种机会、让谁受益，为后面“如何提供支持”做准备。",
+            },
+            {
+              id: "s2",
+              title: "用that从句说完整的支持条件",
+              pattern: "By doing X, A can help ensure that B can do Y rather than do Z.",
+              meaning:
+                "ensure that后接完整从句；help ensure表示帮助实现，而非绝对保证。rather than对照两种情境；这里两项动作都由learners完成。",
+              example:
+                "By giving clear instructions, a teacher can help ensure that pupils understand the task rather than guess what to do.",
+              exampleCN: "通过给出清楚的说明，教师可以帮助学生理解任务，而不是猜测应该做什么。",
+              prompt:
+                "通过提供安静的学习区域，图书馆可以帮助学习者专注于学习，而不是在家中受到干扰。",
+              chunks: [
+                "provide quiet study areas：提供安静学习区",
+                "concentrate on their work：专注学习",
+                "be distracted at home：在家受到干扰",
+              ],
+              target: "写1句，约20—32词。试用help ensure that…；that后必须有完整的主语和谓语。",
+              min: 20,
+              max: 32,
+              reference:
+                "By providing quiet study areas, libraries can help ensure that learners can concentrate on their work rather than be distracted at home.",
+              why: "libraries是提供学习区的主体；learners can concentrate是that从句。can同时作用于concentrate和be distracted。也可以写libraries can help learners concentrate…，但本题重点练ensure that。",
+              check:
+                "By providing…；ensure that learners can concentrate…，不能写ensure learners concentrating。",
+              bridge: "展开图书馆怎样提供支持：从资源获取转到学习环境，并明确对比两种学习情境。",
+            },
+            {
+              id: "s3",
+              title: "复练allow，同时推进教育收益",
+              pattern: "This support allows A to do X, thereby reducing Y.",
+              meaning:
+                "This support回指前面资源和学习环境的支持；allows后用宾语＋to do；thereby＋doing说明后续结果。不要写allows people can…。",
+              example:
+                "This support allows new employees to learn the procedures quickly, thereby reducing the time needed for training.",
+              exampleCN: "这一支持让新员工能够快速学习流程，从而减少培训所需时间。",
+              prompt:
+                "这些支持让人们能够以很低的成本或免费发展多种实用技能，从而减少继续学习面临的一些障碍。",
+              chunks: [
+                "at little or no cost：以很低成本或免费",
+                "develop a range of useful skills：发展多种实用技能",
+                "reduce barriers to further education：减少继续教育的障碍",
+              ],
+              target: "写1句，约18—30词。承接前两句的支持，使用allows…to…和thereby doing…。",
+              min: 18,
+              max: 30,
+              reference:
+                "This support allows people to develop a range of useful skills at little or no cost, thereby reducing some barriers to further education.",
+              why: "support在这里是不可数名词，谓语用allows。to develop接allow结构；reducing接thereby，两个位置不能混用。some限制论断，不保证消除所有障碍。",
+              check: "This support allows people to develop…；thereby reducing…。",
+              bridge: "This support明确回指前两句的资源与环境支持，再解释它们可能带来的教育收益。",
+            },
+            {
+              id: "s4",
+              title: "条件句里的两个并列动作",
+              pattern:
+                "However, X will have limited value unless A also do Y and employ people who can do Z.",
+              meaning:
+                "However转向实施条件；unless后用完整主句结构。A在本题为复数libraries；provide与employ共享它作主语，who再说明工作人员的作用。",
+              example:
+                "However, new equipment will have limited value unless companies also train employees and appoint supervisors who can support them.",
+              exampleCN:
+                "然而，除非企业也培训员工并安排能够支持他们的主管，否则新设备的价值将很有限。",
+              prompt:
+                "然而，如果图书馆没有同时提供合适的资料并雇用能够指导使用者的工作人员，仅仅投资建筑物的价值将很有限。",
+              chunks: [
+                "investment in buildings alone：仅仅投资建筑物",
+                "provide suitable materials：提供合适资料",
+                "employ staff who can guide users：雇用能指导使用者的工作人员",
+              ],
+              target:
+                "写1句，约20—32词。可将中文“如果没有”写成unless＋肯定形式；两项安排都要保留。",
+              min: 20,
+              max: 32,
+              reference:
+                "However, investment in buildings alone will have limited value unless libraries also provide suitable materials and employ staff who can guide users.",
+              why: "主句investment…will have；unless从句libraries provide…and employ…。who指staff；情态动词can后是guide。支持图书馆价值与承认实施条件不矛盾。",
+              check:
+                "libraries provide…and employ…；若改成the library，两个动词都需改为provides/employs。",
+              bridge:
+                "限制前面收益：建筑之外还需要资料和工作人员。这是条件，不是突然转向无关的新话题。",
+            },
+          ],
+          chinese: [
+            "公共图书馆可以让低收入居民获取他们原本可能无力负担的学习资源。",
+            "通过提供安静的学习区域，图书馆可以帮助学习者专注于学习，而不是在家中受到干扰。",
+            "这些支持让人们能够以很低的成本或免费发展多种实用技能，从而减少继续学习面临的一些障碍。",
+            "然而，如果图书馆没有同时提供合适的资料并雇用能够指导使用者的工作人员，仅仅投资建筑物的价值将很有限。",
+          ],
+          paragraph:
+            "Public libraries can enable residents on low incomes to access learning resources that they might otherwise be unable to afford. By providing quiet study areas, libraries can help ensure that learners can concentrate on their work rather than be distracted at home. This support allows people to develop a range of useful skills at little or no cost, thereby reducing some barriers to further education. However, investment in buildings alone will have limited value unless libraries also provide suitable materials and employ staff who can guide users.",
+          mapReference:
+            "The number of e-book loans increased from 20,000 to 45,000, whereas the figure for printed books fell from 40,000 to 30,000. Meanwhile, audiobook loans rose from 10,000 to 15,000. By 2025, e-books had become the most borrowed category, with 15,000 more loans than printed books.",
+        },
+        KEY = "ielts-expression-2026-10-29-set-4-v1";
+      const ids = ["s1", "s2", "s3", "s4", "paragraph", "map"],
+        steps = [
+          ...DATA.units.map((u, i) => ({ id: u.id, title: u.title, sub: "句式" + (i + 1) })),
+          { id: "paragraph", title: "组成一个段落", sub: "完整中文 · 4句" },
+          { id: "map", title: "小作文专项", sub: "数据比较 · 3句／40—60词" },
+          { id: "review", title: "整组提交与导出", sub: "保留本组快照" },
+        ];
+      const $ = (id) => document.getElementById(id),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      const wc = (s) => (String(s).match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*|\d+/g) || []).length;
+      const fresh = () => ({
+        version: 1,
+        session: DATA.session,
+        step: "s1",
+        answers: {},
+        submitted: {},
+        history: [],
+      });
+      let state = fresh(),
+        storageFailed = false,
+        timer;
+      function answerMap(a) {
+        return (
+          !!a &&
+          typeof a === "object" &&
+          !Array.isArray(a) &&
+          Object.entries(a).every(
+            ([k, v]) => ids.includes(k) && typeof v === "string" && v.length <= 12000,
+          )
+        );
+      }
+      function valid(s) {
+        return (
+          !!s &&
+          s.version === 1 &&
+          s.session === DATA.session &&
+          steps.some((x) => x.id === s.step) &&
+          answerMap(s.answers) &&
+          s.submitted &&
+          typeof s.submitted === "object" &&
+          !Array.isArray(s.submitted) &&
+          Object.entries(s.submitted).every(
+            ([k, v]) =>
+              ids.includes(k) &&
+              v &&
+              typeof v.answer === "string" &&
+              v.answer.trim() &&
+              v.answer.length <= 12000 &&
+              typeof v.createdAt === "string" &&
+              !Number.isNaN(Date.parse(v.createdAt)),
+          ) &&
+          Array.isArray(s.history) &&
+          s.history.length <= 10 &&
+          s.history.every(
+            (h) =>
+              h &&
+              typeof h.createdAt === "string" &&
+              !Number.isNaN(Date.parse(h.createdAt)) &&
+              answerMap(h.answers) &&
+              ids.filter((id) => id !== "map").every((id) => (h.answers[id] || "").trim()),
+          )
+        );
+      }
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (valid(parsed)) state = parsed;
+          else storageFailed = true;
+        }
+      } catch {
+        storageFailed = true;
+      }
+      function say(s) {
+        $("toast").textContent = s;
+        $("toast").hidden = false;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").hidden = true), 4000);
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          storageFailed = false;
+          $("saveStatus").textContent = "✓ 草稿已保存";
+          $("saveStatus").classList.remove("error");
+        } catch {
+          storageFailed = true;
+          $("saveStatus").textContent = "无法保存 · 请导出备份";
+          $("saveStatus").classList.add("error");
+        }
+      }
+      function progress() {
+        $("progress").textContent =
+          ids.filter((id) => id !== "map" && (state.answers[id] || "").trim()).length + " / 5";
+      }
+      function editor(id, min, max, rows = 3) {
+        return `<label class="label" for="answer-${id}">你的${id === "paragraph" ? "完整段落" : id === "map" ? "三句描述" : "一句表达"}</label><textarea id="answer-${id}" data-answer="${id}" maxlength="12000" rows="${rows}" placeholder="先按中文意思写清楚，再检查主语与动词。">${esc(state.answers[id] || "")}</textarea><p class="counter" id="count">${wc(state.answers[id] || "")} words · 建议${min}—${max}词</p>`;
+      }
+      function referenceFor(id) {
+        return (
+          DATA.units.find((u) => u.id === id)?.reference ||
+          (id === "paragraph" ? DATA.paragraph : DATA.mapReference)
+        );
+      }
+      function feedback(id) {
+        const s = state.submitted[id];
+        if (!s)
+          return '<div class="feedback"><p class="muted">先自己写，再提交本题查看一种参考表达。不同写法可以成立。</p></div>';
+        const unit = DATA.units.find((u) => u.id === id);
+        return `<div class="feedback"><span class="badge">已保留本题提交 · 待人工复核</span><p id="snapshotNotice" class="goal">${s.answer !== (state.answers[id] || "") ? "草稿已修改；下方仍是上次提交，重新提交可更新对照。" : "下方原样保留本题最新提交。"}</p><div class="compare"><section><h4>你的提交</h4><p>${esc(s.answer)}</p></section><section><h4>一种参考写法 · 并非唯一答案</h4><p>${esc(referenceFor(id))}</p></section></div><p>${esc(unit ? unit.why : id === "paragraph" ? "四句依次说明资源获取、学习环境、继续学习的收益和实施条件。This support回指前两句；thereby解释结果；However转向限制。重点检查ensure that、allows…to…以及provide/employ的并列。" : "whereas比较电子书与印刷书的相反趋势；Meanwhile补充有声书；By 2025报告排名与15,000次差值。选用figure for而非figure of，并区分借阅次数与人数。")}</p></div>`;
+      }
+      function mapSVG() {
+        return `<svg class="map" viewBox="0 0 730 265" role="img" aria-labelledby="mapTitle"><title id="mapTitle">公园局部改造前后：西侧停车场改为花园，其东侧新增咖啡馆，北侧主入口保留。上北下南左西右东。</title><g fill="none" stroke="#b8c6a6" stroke-width="2"><rect x="20" y="48" width="310" height="185" rx="5"/><rect x="390" y="48" width="310" height="185" rx="5"/></g><g fill="#e8ecd9" stroke="#ccd6ba"><rect x="42" y="107" width="150" height="100" rx="4"/></g><g fill="#dce9c5" stroke="#b5c995"><rect x="412" y="107" width="150" height="100" rx="4"/><rect x="578" y="122" width="99" height="70" rx="4"/></g><g fill="#3e6048" font-size="14" text-anchor="middle"><text x="175" y="28">改造前 · BEFORE</text><text x="545" y="28">改造后 · AFTER</text><text x="175" y="75">主入口 Entrance</text><text x="545" y="75">主入口 Entrance</text><text x="115" y="150">停车场</text><text x="115" y="172">Car park</text><text x="487" y="150">花园</text><text x="487" y="172">Garden</text><text x="626" y="150">咖啡馆</text><text x="626" y="172">Café</text></g><g font-size="11" fill="#7b8a6f"><text x="220" y="160">空区</text><text x="220" y="180">Open space</text><text x="337" y="70">N ↑</text><text x="705" y="70">N ↑</text><text x="22" y="253">W ←</text><text x="651" y="253">→ E</text></g></svg>`;
+      }
+      function render() {
+        const id = state.step;
+        $("nav").innerHTML = steps
+          .map(
+            (s, i) =>
+              `<button data-go="${s.id}" ${id === s.id ? 'aria-current="step"' : ""}><b>${i + 1}</b><span>${esc(s.title)}<small>${esc(s.sub)}</small></span></button>`,
+          )
+          .join("");
+        const unit = DATA.units.find((u) => u.id === id);
+        if (unit) {
+          $("content").innerHTML =
+            `<section class="card"><span class="tag">句式 ${DATA.units.indexOf(unit) + 1} / 4 · 学一个，练一次</span><h2>${esc(unit.title)}</h2><div class="formula">${esc(unit.pattern)}</div><p class="muted">${esc(unit.meaning)}</p><div class="example"><span class="label">例句 · 使用另一个场景示范</span><p class="english">${esc(unit.example)}</p><small>${esc(unit.exampleCN)}</small></div><div class="notice"><strong>这一句怎样接上文：</strong>${esc(unit.bridge)}</div><h3>轮到你：把下面中文写成一句英文</h3><p class="cn">${esc(unit.prompt)}</p><div class="chunks">${unit.chunks.map((c) => `<span>${esc(c)}</span>`).join("")}</div><div class="target">${esc(unit.target)}<br>形式检查：${esc(unit.check)}</div>${editor(id, unit.min, unit.max)}<div class="actions"><button class="btn" data-go="${steps[Math.max(0, steps.findIndex((s) => s.id === id) - 1)].id}">← 上一节</button><button class="btn primary" data-submit="${id}">提交本句并对照</button></div><div id="feedback">${feedback(id)}</div><div class="actions"><span class="goal">新句式能否在无提示时再写一次？</span><button class="btn" data-go="${steps[steps.findIndex((s) => s.id === id) + 1].id}">${id === "s4" ? "四句组合成段落" : "下一句"} →</button></div></section>`;
+        } else if (id === "paragraph") {
+          $("content").innerHTML =
+            `<section class="card"><span class="tag">组合练习 · 约8分钟</span><h2>把四句，组织成一个段落。</h2><div class="notice">场景：解释公共图书馆怎样支持学习，以及这些收益实现的条件。写<strong>一个段落、4句、约85—115词</strong>，不写引言和结论段。不新增其他观点；可以调整措辞和连接。</div><h3>完整中文内容</h3><ol class="cn-list">${DATA.chinese.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><div class="functions"><span>① 两项收益</span><span>② 方法＋结果</span><span>③ 指代＋进一步结果</span><span>④ 转折＋实施条件</span></div><p class="goal">四句顺序已给全。重点检查“第二句展开谁、第三句指代谁、第四句限制谁”。沿用中文段意，不增加其他观点。</p><div class="target">读回检查：This support回指哪两种支持？unless后面有哪两项条件？如果说不清，优先补清指代，不急着再加连接词。</div><details><summary>调出我刚才写的四句（不是参考答案）</summary><div class="drafts">${DATA.units.map((u, i) => `<p>${i + 1}. ${esc(state.answers[u.id] || "（本句尚未作答）")}</p>`).join("")}</div></details>${editor(id, 85, 115, 8)}<div class="actions"><button class="btn" data-go="s4">← 返回最后一句</button><button class="btn primary" data-submit="paragraph">提交段落并对照</button></div><div id="feedback">${feedback(id)}</div><div class="actions"><button class="btn" data-go="map">小作文专项 · 3句／40—60词 →</button><button class="btn" data-go="review">整组提交与导出 →</button></div></section>`;
+        } else if (id === "map") {
+          $("content").innerHTML =
+            `<section class="card"><span class="tag">小作文专项 · 约5分钟</span><h2>三句借阅量比较：单位与比较对象</h2><div class="notice">写<strong>3句、40—60词</strong>；不写引言、总结段。自制数据，单位为借阅次数，不是人数。</div><table style="width:100%;border-collapse:collapse;margin:20px 0"><caption style="text-align:left;font-size:12px">某图书馆的借阅量（次）</caption><thead><tr><th style="text-align:left;padding:10px">类别</th><th>2020</th><th>2025</th></tr></thead><tbody><tr><td style="padding:10px">E-books 电子书</td><td style="text-align:center">20,000</td><td style="text-align:center">45,000</td></tr><tr><td style="padding:10px">Printed books 印刷书</td><td style="text-align:center">40,000</td><td style="text-align:center">30,000</td></tr><tr><td style="padding:10px">Audiobooks 有声书</td><td style="text-align:center">10,000</td><td style="text-align:center">15,000</td></tr></tbody></table><h3>完整中文内容</h3><ol class="cn-list"><li>2020至2025年，电子书借阅量从20,000次增至45,000次，而印刷书从40,000次降至30,000次。</li><li>与此同时，有声书借阅量从10,000次增至15,000次。</li><li>到2025年，电子书已成为借阅量最高的类别，比印刷书多15,000次。</li></ol><ul class="guide"><li>the number of e-book loans：电子书借阅次数。<br>例句：The number of digital magazine loans increased from 5,000 to 8,000.</li><li>the figure for printed books：用for引出对应类别。<br>例句：The figure for newspapers fell from 4,000 to 3,000.</li><li>between 2020 and 2025 / from 2020 to 2025。<br>比较句：with 15,000 more loans than printed books。</li></ul><p class="goal">不要把借阅次数写成人数；不要用during A to B。比较时说清楚多的是loans，而不是把数字与人或书名直接比较。</p>${editor(id, 40, 60, 5)}<div class="actions"><button class="btn primary" data-submit="map">提交小作文三句并对照</button><button class="btn" data-go="review">整组提交 →</button></div><div id="feedback">${feedback(id)}</div></section>`;
+        } else {
+          const core = ids.filter((id) => id !== "map"),
+            done = core.filter((id) => (state.answers[id] || "").trim()).length;
+          $("content").innerHTML =
+            `<section class="card"><span class="tag">本组收尾</span><h2>保留这次作答，带回批改。</h2><p>已作答${done}/5项核心任务；数据比较${(state.answers.map || "").trim() ? "已作答" : "未作答（选做）"}。提交整组后保留快照；每题参考需要在对应题单独提交后查看。</p><p class="muted">当前已有${state.history.length}次整组快照。网页只核对是否作答，不自动评价表达质量，也不换算雅思分数。</p><div class="actions"><button class="btn" data-go="paragraph">← 回到段落</button><button class="btn primary" id="submitAll">提交整组并保留快照</button></div>${state.history[0] ? `<p class="goal">最新整组提交：${esc(new Date(state.history[0].createdAt).toLocaleString("zh-CN"))}</p>` : ""}</section><section class="card"><h3>本次草稿总览 · 原文保留</h3>${ids.map((k) => `<div class="result-item"><span class="goal">${esc(DATA.units.find((u) => u.id === k)?.title || (k === "paragraph" ? "完整段落" : "数据比较三句"))} · ${wc(state.answers[k] || "")}词</span><p class="english">${esc(state.answers[k] || "（未作答）")}</p></div>`).join("")}</section>`;
+        }
+        progress();
+      }
+      function go(id) {
+        state.step = id;
+        save();
+        render();
+        window.scrollTo({
+          top: document.querySelector(".layout").offsetTop - 15,
+          behavior: "smooth",
+        });
+      }
+      document.addEventListener("click", (e) => {
+        const g = e.target.closest("[data-go]");
+        if (g) {
+          go(g.dataset.go);
+          return;
+        }
+        const s = e.target.closest("[data-submit]");
+        if (s) {
+          const id = s.dataset.submit,
+            a = (state.answers[id] || "").trim();
+          if (!a) {
+            say("请先写下本题答案，再提交对照。");
+            $("answer-" + id).focus();
+            return;
+          }
+          state.submitted[id] = { answer: state.answers[id], createdAt: new Date().toISOString() };
+          save();
+          $("feedback").innerHTML = feedback(id);
+          say("已保留本题提交，参考表达已显示。");
+        }
+        if (e.target.id === "submitAll") {
+          const missing = ids.filter((id) => id !== "map" && !(state.answers[id] || "").trim());
+          if (missing.length) {
+            say("还有" + missing.length + "项核心任务未作答，已定位到第一项。");
+            go(missing[0]);
+            return;
+          }
+          state.history.unshift({
+            createdAt: new Date().toISOString(),
+            answers: { ...state.answers },
+          });
+          state.history = state.history.slice(0, 10);
+          save();
+          render();
+          say("整组快照已保存。请导出本组答案发回聊天。");
+        }
+      });
+      document.addEventListener("input", (e) => {
+        const id = e.target.dataset.answer;
+        if (!id) return;
+        state.answers[id] = e.target.value;
+        const unit = DATA.units.find((u) => u.id === id),
+          min = unit ? unit.min : id === "paragraph" ? 85 : 40,
+          max = unit ? unit.max : id === "paragraph" ? 115 : 60,
+          n = wc(e.target.value);
+        $("count").textContent = n + " words · 建议" + min + "—" + max + "词";
+        $("count").classList.toggle("warn", n > 0 && (n < min || n > max));
+        if ($("snapshotNotice"))
+          $("snapshotNotice").textContent =
+            state.submitted[id]?.answer !== e.target.value
+              ? "草稿已修改；下方仍为上次提交，重新提交可更新对照。"
+              : "下方原样保留本题最新提交。";
+        progress();
+        save();
+      });
+      function download(name, body, type) {
+        const url = URL.createObjectURL(new Blob([body], { type })),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      $("backup").addEventListener("click", () =>
+        download(
+          "写作训练-2026-10-29-第四组-备份.json",
+          JSON.stringify(state, null, 2),
+          "application/json;charset=utf-8",
+        ),
+      );
+      $("export").addEventListener("click", () => {
+        let md = "# 2026-10-29 第四组：句式到段落\n\n原始草稿保留，开放题待人工复核。\n\n";
+        for (const id of ids) {
+          const u = DATA.units.find((u) => u.id === id);
+          md += "## " + (u ? u.title : id === "paragraph" ? "完整段落" : "数据比较三句") + "\n\n";
+          if (u) md += "句式：" + u.pattern + "\n\n中文任务：" + u.prompt + "\n\n";
+          else
+            md +=
+              "中文任务：\n" +
+              (id === "paragraph"
+                ? DATA.chinese.join("\n")
+                : "电子书借阅量从20,000增至45,000，印刷书从40,000降至30,000。\n有声书借阅量从10,000增至15,000。\n2025年电子书借阅量最高，比印刷书多15,000。") +
+              "\n\n";
+          md +=
+            "当前草稿（" +
+            wc(state.answers[id] || "") +
+            "词）：\n" +
+            (state.answers[id] || "（未作答）") +
+            "\n\n";
+          if (state.submitted[id])
+            md +=
+              "本题最近提交（" +
+              state.submitted[id].createdAt +
+              "）：\n" +
+              state.submitted[id].answer +
+              "\n\n参考表达：\n" +
+              referenceFor(id) +
+              "\n\n";
+        }
+        if (state.history.length) {
+          md += "## 整组提交快照\n\n";
+          for (const h of state.history) {
+            md += "### " + h.createdAt + "\n\n";
+            for (const id of ids) md += id + ":\n" + (h.answers[id] || "（未作答）") + "\n\n";
+          }
+        }
+        download("写作训练-2026-10-29-第四组-答案.md", md, "text/markdown;charset=utf-8");
+        say("已导出全部草稿与提交记录，可发回聊天批改。");
+      });
+      $("import").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        try {
+          if (f.size > 2000000) throw Error("文件超过2MB");
+          const s = JSON.parse(await f.text());
+          if (!valid(s)) throw Error("不是第四组的有效备份；其他组请在各自原页面导入");
+          if (!confirm("导入会替换第四组当前记录。请确认重要记录已备份。")) return;
+          state = s;
+          save();
+          render();
+          say("第四组备份已恢复。");
+        } catch (err) {
+          say("导入失败：" + err.message);
+        } finally {
+          e.target.value = "";
+        }
+      });
+      render();
+      if (storageFailed) {
+        $("saveStatus").textContent = "无法读取本地存储 · 请导出备份";
+        $("saveStatus").classList.add("error");
+      }
+    </script>
+  </body>
+</html>
